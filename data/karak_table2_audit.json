@@ -1,0 +1,1354 @@
+{
+  "source": "arXiv:2604.16183v2 Table 2 (tab:cyc25)",
+  "n_rows": 134,
+  "n_numeric": 128,
+  "n_non_numeric": 6,
+  "duplicate_keys": {
+    "Dani2019": 4,
+    "Hawkes2018": 2,
+    "Okoh2018": 2
+  },
+  "v1_to_v2_factor": 1.43,
+  "entries": [
+    {
+      "key": "DuNDu2006b",
+      "year_inferred": 2006,
+      "value": 111.6,
+      "err_lo": 17.4,
+      "err_hi": 17.4,
+      "pred_raw": "111.6 \\pm 17.4",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Hamid2006",
+      "year_inferred": 2006,
+      "value": 90.7,
+      "err_lo": 9.2,
+      "err_hi": 9.2,
+      "pred_raw": "90.7\\pm9.2",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Kane2007b",
+      "year_inferred": 2007,
+      "value": 119.0,
+      "err_lo": 7.5,
+      "err_hi": 7.5,
+      "pred_raw": "119 \\pm 7.5",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Abdusamatov2007",
+      "year_inferred": 2007,
+      "value": 50.0,
+      "err_lo": 15.0,
+      "err_hi": 15.0,
+      "pred_raw": "50\\pm15",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Hiremath2008",
+      "year_inferred": 2008,
+      "value": 110.0,
+      "err_lo": 11.0,
+      "err_hi": 11.0,
+      "pred_raw": "110 \\pm 11",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Quassim2007",
+      "year_inferred": 2007,
+      "value": 116.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "116",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Pishkalo08",
+      "year_inferred": 2008,
+      "value": 112.3,
+      "err_lo": 33.4,
+      "err_hi": 33.4,
+      "pred_raw": "112.3 \\pm 33.4",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Rigozo2011",
+      "year_inferred": 2011,
+      "value": 132.1,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "132.1",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "HELAL2013",
+      "year_inferred": 2013,
+      "value": 118.2,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "118.2",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Yoshida14",
+      "year_inferred": 2014,
+      "value": 115.4,
+      "err_lo": 11.9,
+      "err_hi": 11.9,
+      "pred_raw": "115.4 \\pm 11.9",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Javaraiah2015",
+      "year_inferred": 2015,
+      "value": 50.0,
+      "err_lo": 15.0,
+      "err_hi": 15.0,
+      "pred_raw": "50\\pm15",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Li2015",
+      "year_inferred": 2015,
+      "value": 109.1,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "109.1",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "bisoi",
+      "year_inferred": null,
+      "value": 56.0,
+      "err_lo": 12.0,
+      "err_hi": 12.0,
+      "pred_raw": "56 \\pm 12",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Cameron2016",
+      "year_inferred": 2016,
+      "value": null,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "Moderate",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Gkana16",
+      "year_inferred": 2016,
+      "value": 54.4,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "54.4",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Dani2019",
+      "year_inferred": 2019,
+      "value": 59.4,
+      "err_lo": 22.3,
+      "err_hi": 22.3,
+      "pred_raw": "59.4 \\pm 22.3",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kitiashvili2016",
+      "year_inferred": 2016,
+      "value": 90.0,
+      "err_lo": 15.0,
+      "err_hi": 15.0,
+      "pred_raw": "90\\pm15",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "HU16",
+      "year_inferred": 2016,
+      "value": 98.9,
+      "err_lo": 42.0,
+      "err_hi": 42.0,
+      "pred_raw": "98.9 \\pm 42",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Singh2017",
+      "year_inferred": 2017,
+      "value": 102.8,
+      "err_lo": 24.6,
+      "err_hi": 24.6,
+      "pred_raw": "102.8 \\pm 24.6",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Chae17",
+      "year_inferred": 2017,
+      "value": 153.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "153",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Iijima17",
+      "year_inferred": 2017,
+      "value": null,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "< Cycle 24",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Podladchikova",
+      "year_inferred": null,
+      "value": null,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "< Cycle 24",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kakad2017",
+      "year_inferred": 2017,
+      "value": 63.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "63",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "UH18",
+      "year_inferred": 2018,
+      "value": 107.0,
+      "err_lo": 17.0,
+      "err_hi": 17.0,
+      "pred_raw": "107 \\pm 17",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Hawkes2018",
+      "year_inferred": 2018,
+      "value": 117.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "117",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "BN18",
+      "year_inferred": 2018,
+      "value": 107.63,
+      "err_lo": 17.0,
+      "err_hi": 17.0,
+      "pred_raw": "107.63\\pm17",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Okoh2018",
+      "year_inferred": 2018,
+      "value": 122.1,
+      "err_lo": 18.2,
+      "err_hi": 18.2,
+      "pred_raw": "122.1 \\pm 18.2",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "jiang2018predictability",
+      "year_inferred": 2018,
+      "value": 124.0,
+      "err_lo": 31.0,
+      "err_hi": 31.0,
+      "pred_raw": "124\\pm 31",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Attia2013",
+      "year_inferred": 2013,
+      "value": 90.7,
+      "err_lo": 8.0,
+      "err_hi": 8.0,
+      "pred_raw": "90.7\\pm8",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": true
+    },
+    {
+      "key": "Petrovay2018",
+      "year_inferred": 2018,
+      "value": 129.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "129",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Pesnell2018",
+      "year_inferred": 2018,
+      "value": 135.0,
+      "err_lo": 25.0,
+      "err_hi": 25.0,
+      "pred_raw": "135\\pm25",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Gopalswamy2018",
+      "year_inferred": 2018,
+      "value": 148.0,
+      "err_lo": 14.0,
+      "err_hi": 14.0,
+      "pred_raw": "148 \\pm 14",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Sarp2018",
+      "year_inferred": 2018,
+      "value": 154.0,
+      "err_lo": 12.0,
+      "err_hi": 12.0,
+      "pred_raw": "154\\pm12",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Li2018",
+      "year_inferred": 2018,
+      "value": 168.5,
+      "err_lo": 16.3,
+      "err_hi": 16.3,
+      "pred_raw": "168.5 \\pm 16.3",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Sabarinath18",
+      "year_inferred": 2018,
+      "value": 85.0,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "85\\pm10",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Hawkes2018",
+      "year_inferred": 2018,
+      "value": 117.3,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "117.3",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Okoh2018",
+      "year_inferred": 2018,
+      "value": 124.0,
+      "err_lo": 20.7,
+      "err_hi": 20.7,
+      "pred_raw": "124 \\pm 20.7",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Macario-Rojas",
+      "year_inferred": null,
+      "value": 96.98,
+      "err_lo": 22.09,
+      "err_hi": 22.09,
+      "pred_raw": "96.98 \\pm 22.09",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kirov18",
+      "year_inferred": 2018,
+      "value": 78.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "78",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Covas2019",
+      "year_inferred": 2019,
+      "value": 57.0,
+      "err_lo": 17.0,
+      "err_hi": 17.0,
+      "pred_raw": "57\\pm 17",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Labonville2019",
+      "year_inferred": 2019,
+      "value": 105.0,
+      "err_lo": 14.0,
+      "err_hi": 29.0,
+      "pred_raw": "105^{+29}_{-14}",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Dani2019",
+      "year_inferred": 2019,
+      "value": 159.4,
+      "err_lo": 22.3,
+      "err_hi": 22.3,
+      "pred_raw": "159.4\\pm 22.3",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "sello2019",
+      "year_inferred": 2019,
+      "value": 107.0,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "107\\pm10",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Dani2019",
+      "year_inferred": 2019,
+      "value": 159.4,
+      "err_lo": 22.3,
+      "err_hi": 22.3,
+      "pred_raw": "159.4 \\pm 22.3",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "HC19",
+      "year_inferred": 2019,
+      "value": 139.34,
+      "err_lo": 16.0,
+      "err_hi": 16.0,
+      "pred_raw": "139.34 \\pm 16",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Han2019",
+      "year_inferred": 2019,
+      "value": 228.8,
+      "err_lo": 40.5,
+      "err_hi": 40.5,
+      "pred_raw": "228.8 \\pm 40.5",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Dani2019",
+      "year_inferred": 2019,
+      "value": 110.2,
+      "err_lo": 12.8,
+      "err_hi": 12.8,
+      "pred_raw": "110.2 \\pm 12.8",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Singh19",
+      "year_inferred": 2019,
+      "value": 89.0,
+      "err_lo": 9.0,
+      "err_hi": 9.0,
+      "pred_raw": "89 \\pm 9",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Pala19",
+      "year_inferred": 2019,
+      "value": 163.7,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "163.7\\pm10",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Tan19",
+      "year_inferred": 2019,
+      "value": null,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "< Cycle 24",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kakad20",
+      "year_inferred": 2020,
+      "value": 136.9,
+      "err_lo": 24.0,
+      "err_hi": 24.0,
+      "pred_raw": "136.9 \\pm 24",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Uptonpanel19",
+      "year_inferred": 2019,
+      "value": null,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "< average",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "McIntosh20",
+      "year_inferred": 2020,
+      "value": null,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "> Cycle 23",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Svalgaard20",
+      "year_inferred": 2020,
+      "value": 128.0,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "128 \\pm 10",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Lee20",
+      "year_inferred": 2020,
+      "value": 101.44,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "101.44",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Benson20",
+      "year_inferred": 2020,
+      "value": 107.2,
+      "err_lo": 19.75,
+      "err_hi": 19.75,
+      "pred_raw": "107.2 \\pm 19.75",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Goncalves",
+      "year_inferred": null,
+      "value": 117.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "117",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Miao20",
+      "year_inferred": 2020,
+      "value": 121.5,
+      "err_lo": 32.9,
+      "err_hi": 32.9,
+      "pred_raw": "121.5\\pm32.9",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "bisoi20",
+      "year_inferred": 2020,
+      "value": 134.0,
+      "err_lo": 11.0,
+      "err_hi": 11.0,
+      "pred_raw": "134\\pm11",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Bisoi20b",
+      "year_inferred": 2020,
+      "value": 155.0,
+      "err_lo": 11.0,
+      "err_hi": 11.0,
+      "pred_raw": "155 \\pm 11",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "du20",
+      "year_inferred": 2020,
+      "value": 137.8,
+      "err_lo": 31.3,
+      "err_hi": 31.3,
+      "pred_raw": "137.8\\pm31.3",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Du20a",
+      "year_inferred": 2020,
+      "value": 130.0,
+      "err_lo": 31.9,
+      "err_hi": 31.9,
+      "pred_raw": "130\\pm31.9",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Du20b",
+      "year_inferred": 2020,
+      "value": 151.1,
+      "err_lo": 16.9,
+      "err_hi": 16.9,
+      "pred_raw": "151.1\\pm16.9",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kumar21",
+      "year_inferred": 2021,
+      "value": 120.0,
+      "err_lo": 25.0,
+      "err_hi": 25.0,
+      "pred_raw": "120 \\pm 25",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Guo21",
+      "year_inferred": 2021,
+      "value": 126.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "126",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Coban21",
+      "year_inferred": 2021,
+      "value": 59.4,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "59.4",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Javaraiah21",
+      "year_inferred": 2021,
+      "value": 76.0,
+      "err_lo": 12.0,
+      "err_hi": 12.0,
+      "pred_raw": "76 \\pm 12",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Velasco21",
+      "year_inferred": 2021,
+      "value": 95.0,
+      "err_lo": 15.0,
+      "err_hi": 15.0,
+      "pred_raw": "95\\pm15",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Courtillot21",
+      "year_inferred": 2021,
+      "value": 97.6,
+      "err_lo": 7.8,
+      "err_hi": 7.8,
+      "pred_raw": "97.6 \\pm 7.8",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Chowdhury21",
+      "year_inferred": 2021,
+      "value": 100.21,
+      "err_lo": 15.06,
+      "err_hi": 15.06,
+      "pred_raw": "100.21\\pm 15.06",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Burud21",
+      "year_inferred": 2021,
+      "value": 104.23,
+      "err_lo": 17.35,
+      "err_hi": 17.35,
+      "pred_raw": "104.23\\pm17.35",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Wu21",
+      "year_inferred": 2021,
+      "value": 114.5,
+      "err_lo": 16.0,
+      "err_hi": 16.0,
+      "pred_raw": "114.5\\pm16",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Singh21",
+      "year_inferred": 2021,
+      "value": 119.42,
+      "err_lo": 23.51,
+      "err_hi": 23.51,
+      "pred_raw": "119.42\\pm23.51",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Janssens21",
+      "year_inferred": 2021,
+      "value": 118.0,
+      "err_lo": 29.0,
+      "err_hi": 29.0,
+      "pred_raw": "118\\pm29",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Xiong21",
+      "year_inferred": 2021,
+      "value": 140.2,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "140.2",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Yan21",
+      "year_inferred": 2021,
+      "value": 120.0,
+      "err_lo": 27.0,
+      "err_hi": 27.0,
+      "pred_raw": "120\\pm27",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Pishkalo21",
+      "year_inferred": 2021,
+      "value": 121.0,
+      "err_lo": 4.0,
+      "err_hi": 4.0,
+      "pred_raw": "121 \\pm 4",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Wang21",
+      "year_inferred": 2021,
+      "value": 114.3,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "114.3",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Penza21",
+      "year_inferred": 2021,
+      "value": 130.0,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "130\\pm10",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Li21",
+      "year_inferred": 2021,
+      "value": 175.62,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "175.62",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "KK21",
+      "year_inferred": 2021,
+      "value": 103.3,
+      "err_lo": 15.0,
+      "err_hi": 15.0,
+      "pred_raw": "103.3\\pm15",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kumar22",
+      "year_inferred": 2022,
+      "value": 137.0,
+      "err_lo": 23.0,
+      "err_hi": 23.0,
+      "pred_raw": "137\\pm23",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Ahluwalia22",
+      "year_inferred": 2022,
+      "value": 126.7,
+      "err_lo": 4.7,
+      "err_hi": 4.7,
+      "pred_raw": "126.7 \\pm 4.7",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Bizzarri22",
+      "year_inferred": 2022,
+      "value": 110.0,
+      "err_lo": 9.0,
+      "err_hi": 9.0,
+      "pred_raw": "110\\pm9",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Brajva22",
+      "year_inferred": 2022,
+      "value": 121.0,
+      "err_lo": 33.0,
+      "err_hi": 33.0,
+      "pred_raw": "121\\pm33",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Du22",
+      "year_inferred": 2022,
+      "value": 124.0,
+      "err_lo": 30.0,
+      "err_hi": 30.0,
+      "pred_raw": "124\\pm30",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Javaraiah22",
+      "year_inferred": 2022,
+      "value": 130.0,
+      "err_lo": 12.0,
+      "err_hi": 12.0,
+      "pred_raw": "130\\pm12",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Dang22",
+      "year_inferred": 2022,
+      "value": 133.47,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "133.47",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Du22b",
+      "year_inferred": 2022,
+      "value": 135.5,
+      "err_lo": 33.2,
+      "err_hi": 33.2,
+      "pred_raw": "135.5\\pm33.2",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Zhu22",
+      "year_inferred": 2022,
+      "value": 147.9,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "147.9",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Prasad22",
+      "year_inferred": 2022,
+      "value": 171.9,
+      "err_lo": 3.4,
+      "err_hi": 3.4,
+      "pred_raw": "171.9\\pm3.4",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Efimenko22",
+      "year_inferred": 2022,
+      "value": 184.0,
+      "err_lo": 15.0,
+      "err_hi": 15.0,
+      "pred_raw": "184\\pm15",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Lu22",
+      "year_inferred": 2022,
+      "value": 145.3,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "145.3",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Nagovitsyn22",
+      "year_inferred": 2022,
+      "value": 147.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "147",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Ivanov22",
+      "year_inferred": 2022,
+      "value": 181.0,
+      "err_lo": 46.0,
+      "err_hi": 46.0,
+      "pred_raw": "181\\pm46",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Chowdhury22",
+      "year_inferred": 2022,
+      "value": 160.29,
+      "err_lo": 66.06,
+      "err_hi": 66.06,
+      "pred_raw": "160.29 \\pm 66.06",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Podladchikova22",
+      "year_inferred": 2022,
+      "value": 110.0,
+      "err_lo": 26.0,
+      "err_hi": 26.0,
+      "pred_raw": "110\\pm26",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Arregui22",
+      "year_inferred": 2022,
+      "value": 190.6,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "190.6\\pm10",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Koutchmy22",
+      "year_inferred": 2022,
+      "value": 226.6,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "226.6",
+      "method_class": "polar_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Espuna-Fontcuberta23",
+      "year_inferred": 2023,
+      "value": 134.0,
+      "err_lo": 8.0,
+      "err_hi": 8.0,
+      "pred_raw": "134\\pm8",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Obridko23",
+      "year_inferred": 2023,
+      "value": 125.2,
+      "err_lo": 5.6,
+      "err_hi": 5.6,
+      "pred_raw": "125.2\\pm5.6",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Javaraiah23",
+      "year_inferred": 2023,
+      "value": 125.0,
+      "err_lo": 11.0,
+      "err_hi": 11.0,
+      "pred_raw": "125\\pm11",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "UH23",
+      "year_inferred": 2023,
+      "value": 134.0,
+      "err_lo": 8.0,
+      "err_hi": 8.0,
+      "pred_raw": "134 \\pm 8",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Prasad23",
+      "year_inferred": 2023,
+      "value": 136.9,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "136.9",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Nagovitsyn23",
+      "year_inferred": 2023,
+      "value": 149.0,
+      "err_lo": 28.0,
+      "err_hi": 28.0,
+      "pred_raw": "149\\pm28",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Becheker23",
+      "year_inferred": 2023,
+      "value": 164.0,
+      "err_lo": 10.0,
+      "err_hi": 10.0,
+      "pred_raw": "164\\pm10",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "zhu23",
+      "year_inferred": 2023,
+      "value": 214.4,
+      "err_lo": 22.0,
+      "err_hi": 22.0,
+      "pred_raw": "214.4\\pm22",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Liu23",
+      "year_inferred": 2023,
+      "value": 135.2,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "135.2",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Raju23",
+      "year_inferred": 2023,
+      "value": 206.0,
+      "err_lo": 7.6,
+      "err_hi": 7.6,
+      "pred_raw": "206 \\pm 7.6",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Aparicio23",
+      "year_inferred": 2023,
+      "value": 131.0,
+      "err_lo": 32.0,
+      "err_hi": 32.0,
+      "pred_raw": "131\\pm32",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Pishkalo23",
+      "year_inferred": 2023,
+      "value": 136.0,
+      "err_lo": 36.0,
+      "err_hi": 36.0,
+      "pred_raw": "136 \\pm 36",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Efimenko23",
+      "year_inferred": 2023,
+      "value": 185.0,
+      "err_lo": 18.0,
+      "err_hi": 18.0,
+      "pred_raw": "185\\pm18",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kalkan23",
+      "year_inferred": 2023,
+      "value": 116.6,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "116.6",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Arregui23",
+      "year_inferred": 2023,
+      "value": 184.0,
+      "err_lo": 25.0,
+      "err_hi": 25.0,
+      "pred_raw": "184\\pm25",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Riley23",
+      "year_inferred": 2023,
+      "value": 130.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "130",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Su23",
+      "year_inferred": 2023,
+      "value": 133.9,
+      "err_lo": 7.2,
+      "err_hi": 7.2,
+      "pred_raw": "133.9 \\pm 7.2",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Lozitsky23",
+      "year_inferred": 2023,
+      "value": 183.0,
+      "err_lo": 23.0,
+      "err_hi": 23.0,
+      "pred_raw": "183 \\pm 23",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Su24",
+      "year_inferred": 2024,
+      "value": 127.94,
+      "err_lo": 6.37,
+      "err_hi": 6.37,
+      "pred_raw": "127.94\\pm6.37",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Flandez24",
+      "year_inferred": 2024,
+      "value": 179.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "179",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Sharma24",
+      "year_inferred": 2024,
+      "value": 112.0,
+      "err_lo": 18.0,
+      "err_hi": 18.0,
+      "pred_raw": "112\\pm18",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Rodr24",
+      "year_inferred": 2024,
+      "value": 134.2,
+      "err_lo": 9.8,
+      "err_hi": 9.8,
+      "pred_raw": "134.2\\pm9.8",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "He24",
+      "year_inferred": 2024,
+      "value": 160.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "160",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kumarvipin24",
+      "year_inferred": 2024,
+      "value": 127.16,
+      "err_lo": 6.83,
+      "err_hi": 6.83,
+      "pred_raw": "127.16\\pm6.83",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Petrovay24",
+      "year_inferred": 2024,
+      "value": 155.8,
+      "err_lo": 20.7,
+      "err_hi": 20.7,
+      "pred_raw": "155.8 \\pm20.7",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "KK23",
+      "year_inferred": 2023,
+      "value": 140.84,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "140.84",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Rodr24b",
+      "year_inferred": 2024,
+      "value": 67.75,
+      "err_lo": 6.45,
+      "err_hi": 6.45,
+      "pred_raw": "67.75\\pm6.45",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Cao24",
+      "year_inferred": 2024,
+      "value": 141.55,
+      "err_lo": 36.95,
+      "err_hi": 36.95,
+      "pred_raw": "141.55\\pm36.95",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "PN24",
+      "year_inferred": 2024,
+      "value": 128.0,
+      "err_lo": 20.0,
+      "err_hi": 20.0,
+      "pred_raw": "128\\pm20",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Luo24",
+      "year_inferred": 2024,
+      "value": 146.7,
+      "err_lo": 33.4,
+      "err_hi": 33.4,
+      "pred_raw": "146.7 \\pm 33.40",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Xu24",
+      "year_inferred": 2024,
+      "value": 193.0,
+      "err_lo": 39.0,
+      "err_hi": 39.0,
+      "pred_raw": "193\\pm39",
+      "method_class": "ml",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Pesnell24",
+      "year_inferred": 2024,
+      "value": 130.7,
+      "err_lo": 0.5,
+      "err_hi": 0.5,
+      "pred_raw": "130.7\\pm0.5",
+      "method_class": "statistical_extrapolation",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Jaswal24",
+      "year_inferred": 2024,
+      "value": 116.91,
+      "err_lo": 2.89,
+      "err_hi": 2.89,
+      "pred_raw": "116.91\\pm2.89",
+      "method_class": "physics_sft_dynamo",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Wang24",
+      "year_inferred": 2024,
+      "value": 146.0,
+      "err_lo": 21.0,
+      "err_hi": 21.0,
+      "pred_raw": "146\\pm21",
+      "method_class": "other_precursor",
+      "scale_v1_to_v2_le2015": false
+    },
+    {
+      "key": "Kleeorin24",
+      "year_inferred": 2024,
+      "value": 150.0,
+      "err_lo": null,
+      "err_hi": null,
+      "pred_raw": "150",
+      "method_class": "hybrid_dynamo_ml",
+      "scale_v1_to_v2_le2015": false
+    }
+  ]
+}

@@ -1,0 +1,910 @@
+{
+  "silso_source_url": "https://www.sidc.be/SILSO/DATA/SN_ms_tot_V2.0.csv",
+  "silso_n_valid_months": 3323,
+  "silso_first_month": "1749-07",
+  "silso_last_valid_month": "2026-05",
+  "silso_last_definitive_month": "2025-12",
+  "cycles_1_to_25": [
+    {
+      "cycle": 1,
+      "min_date": "1755-02",
+      "min_dec_year": 1755.123,
+      "min_ssn": 14.0,
+      "max_date": "1761-06",
+      "max_dec_year": 1761.455,
+      "max_ssn": 144.1,
+      "max_sd": -1.0,
+      "max_definitive": 1,
+      "rise_years": 6.332,
+      "length_years": 11.332
+    },
+    {
+      "cycle": 2,
+      "min_date": "1766-06",
+      "min_dec_year": 1766.455,
+      "min_ssn": 18.6,
+      "max_date": "1769-09",
+      "max_dec_year": 1769.707,
+      "max_ssn": 193.0,
+      "max_sd": -1.0,
+      "max_definitive": 1,
+      "rise_years": 3.252,
+      "length_years": 9.0
+    },
+    {
+      "cycle": 3,
+      "min_date": "1775-06",
+      "min_dec_year": 1775.455,
+      "min_ssn": 12.0,
+      "max_date": "1778-05",
+      "max_dec_year": 1778.371,
+      "max_ssn": 264.3,
+      "max_sd": -1.0,
+      "max_definitive": 1,
+      "rise_years": 2.916,
+      "length_years": 9.253
+    },
+    {
+      "cycle": 4,
+      "min_date": "1784-09",
+      "min_dec_year": 1784.708,
+      "min_ssn": 15.9,
+      "max_date": "1788-02",
+      "max_dec_year": 1788.124,
+      "max_ssn": 235.3,
+      "max_sd": -1.0,
+      "max_definitive": 1,
+      "rise_years": 3.416,
+      "length_years": 13.58
+    },
+    {
+      "cycle": 5,
+      "min_date": "1798-04",
+      "min_dec_year": 1798.288,
+      "min_ssn": 5.3,
+      "max_date": "1805-02",
+      "max_dec_year": 1805.123,
+      "max_ssn": 82.0,
+      "max_sd": -1.0,
+      "max_definitive": 1,
+      "rise_years": 6.835,
+      "length_years": 11.916
+    },
+    {
+      "cycle": 6,
+      "min_date": "1810-03",
+      "min_dec_year": 1810.204,
+      "min_ssn": 0.0,
+      "max_date": "1816-05",
+      "max_dec_year": 1816.373,
+      "max_ssn": 81.2,
+      "max_sd": -1.0,
+      "max_definitive": 1,
+      "rise_years": 6.169,
+      "length_years": 13.0
+    },
+    {
+      "cycle": 7,
+      "min_date": "1823-03",
+      "min_dec_year": 1823.204,
+      "min_ssn": 0.2,
+      "max_date": "1829-11",
+      "max_dec_year": 1829.874,
+      "max_ssn": 119.2,
+      "max_sd": 13.8,
+      "max_definitive": 1,
+      "rise_years": 6.67,
+      "length_years": 10.67
+    },
+    {
+      "cycle": 8,
+      "min_date": "1833-11",
+      "min_dec_year": 1833.874,
+      "min_ssn": 12.2,
+      "max_date": "1837-03",
+      "max_dec_year": 1837.204,
+      "max_ssn": 244.9,
+      "max_sd": 19.8,
+      "max_definitive": 1,
+      "rise_years": 3.33,
+      "length_years": 9.664
+    },
+    {
+      "cycle": 9,
+      "min_date": "1843-07",
+      "min_dec_year": 1843.538,
+      "min_ssn": 17.6,
+      "max_date": "1848-02",
+      "max_dec_year": 1848.124,
+      "max_ssn": 219.9,
+      "max_sd": 18.8,
+      "max_definitive": 1,
+      "rise_years": 4.586,
+      "length_years": 12.42
+    },
+    {
+      "cycle": 10,
+      "min_date": "1855-12",
+      "min_dec_year": 1855.958,
+      "min_ssn": 6.0,
+      "max_date": "1860-02",
+      "max_dec_year": 1860.124,
+      "max_ssn": 186.2,
+      "max_sd": 16.7,
+      "max_definitive": 1,
+      "rise_years": 4.166,
+      "length_years": 11.246
+    },
+    {
+      "cycle": 11,
+      "min_date": "1867-03",
+      "min_dec_year": 1867.204,
+      "min_ssn": 9.9,
+      "max_date": "1870-08",
+      "max_dec_year": 1870.623,
+      "max_ssn": 234.0,
+      "max_sd": 17.2,
+      "max_definitive": 1,
+      "rise_years": 3.419,
+      "length_years": 11.754
+    },
+    {
+      "cycle": 12,
+      "min_date": "1878-12",
+      "min_dec_year": 1878.958,
+      "min_ssn": 3.7,
+      "max_date": "1883-12",
+      "max_dec_year": 1883.958,
+      "max_ssn": 124.4,
+      "max_sd": 12.5,
+      "max_definitive": 1,
+      "rise_years": 5.0,
+      "length_years": 11.246
+    },
+    {
+      "cycle": 13,
+      "min_date": "1890-03",
+      "min_dec_year": 1890.204,
+      "min_ssn": 8.3,
+      "max_date": "1894-01",
+      "max_dec_year": 1894.042,
+      "max_ssn": 146.5,
+      "max_sd": 10.8,
+      "max_definitive": 1,
+      "rise_years": 3.838,
+      "length_years": 11.838
+    },
+    {
+      "cycle": 14,
+      "min_date": "1902-01",
+      "min_dec_year": 1902.042,
+      "min_ssn": 4.5,
+      "max_date": "1906-02",
+      "max_dec_year": 1906.123,
+      "max_ssn": 107.1,
+      "max_sd": 9.2,
+      "max_definitive": 1,
+      "rise_years": 4.081,
+      "length_years": 11.496
+    },
+    {
+      "cycle": 15,
+      "min_date": "1913-07",
+      "min_dec_year": 1913.538,
+      "min_ssn": 2.5,
+      "max_date": "1917-08",
+      "max_dec_year": 1917.623,
+      "max_ssn": 175.7,
+      "max_sd": 11.8,
+      "max_definitive": 1,
+      "rise_years": 4.085,
+      "length_years": 10.0
+    },
+    {
+      "cycle": 16,
+      "min_date": "1923-07",
+      "min_dec_year": 1923.538,
+      "min_ssn": 9.4,
+      "max_date": "1928-04",
+      "max_dec_year": 1928.29,
+      "max_ssn": 130.2,
+      "max_sd": 10.2,
+      "max_definitive": 1,
+      "rise_years": 4.752,
+      "length_years": 10.169
+    },
+    {
+      "cycle": 17,
+      "min_date": "1933-09",
+      "min_dec_year": 1933.707,
+      "min_ssn": 5.8,
+      "max_date": "1937-04",
+      "max_dec_year": 1937.288,
+      "max_ssn": 198.6,
+      "max_sd": 12.6,
+      "max_definitive": 1,
+      "rise_years": 3.581,
+      "length_years": 10.417
+    },
+    {
+      "cycle": 18,
+      "min_date": "1944-02",
+      "min_dec_year": 1944.124,
+      "min_ssn": 12.9,
+      "max_date": "1947-05",
+      "max_dec_year": 1947.371,
+      "max_ssn": 218.7,
+      "max_sd": 10.3,
+      "max_definitive": 1,
+      "rise_years": 3.247,
+      "length_years": 10.164
+    },
+    {
+      "cycle": 19,
+      "min_date": "1954-04",
+      "min_dec_year": 1954.288,
+      "min_ssn": 5.1,
+      "max_date": "1958-03",
+      "max_dec_year": 1958.204,
+      "max_ssn": 285.0,
+      "max_sd": 11.3,
+      "max_definitive": 1,
+      "rise_years": 3.916,
+      "length_years": 10.503
+    },
+    {
+      "cycle": 20,
+      "min_date": "1964-10",
+      "min_dec_year": 1964.791,
+      "min_ssn": 14.3,
+      "max_date": "1968-11",
+      "max_dec_year": 1968.874,
+      "max_ssn": 156.6,
+      "max_sd": 8.4,
+      "max_definitive": 1,
+      "rise_years": 4.083,
+      "length_years": 11.415
+    },
+    {
+      "cycle": 21,
+      "min_date": "1976-03",
+      "min_dec_year": 1976.206,
+      "min_ssn": 17.8,
+      "max_date": "1979-12",
+      "max_dec_year": 1979.958,
+      "max_ssn": 232.9,
+      "max_sd": 10.2,
+      "max_definitive": 1,
+      "rise_years": 3.752,
+      "length_years": 10.501
+    },
+    {
+      "cycle": 22,
+      "min_date": "1986-09",
+      "min_dec_year": 1986.707,
+      "min_ssn": 13.5,
+      "max_date": "1989-11",
+      "max_dec_year": 1989.874,
+      "max_ssn": 212.5,
+      "max_sd": 12.7,
+      "max_definitive": 1,
+      "rise_years": 3.167,
+      "length_years": 9.666
+    },
+    {
+      "cycle": 23,
+      "min_date": "1996-05",
+      "min_dec_year": 1996.373,
+      "min_ssn": 11.2,
+      "max_date": "2001-11",
+      "max_dec_year": 2001.874,
+      "max_ssn": 180.3,
+      "max_sd": 10.8,
+      "max_definitive": 1,
+      "rise_years": 5.501,
+      "length_years": 12.585
+    },
+    {
+      "cycle": 24,
+      "min_date": "2008-12",
+      "min_dec_year": 2008.958,
+      "min_ssn": 2.2,
+      "max_date": "2014-04",
+      "max_dec_year": 2014.288,
+      "max_ssn": 116.4,
+      "max_sd": 8.2,
+      "max_definitive": 1,
+      "rise_years": 5.33,
+      "length_years": 11.0
+    },
+    {
+      "cycle": 25,
+      "min_date": "2019-12",
+      "min_dec_year": 2019.958,
+      "min_ssn": 1.8,
+      "max_date": "2024-10",
+      "max_dec_year": 2024.791,
+      "max_ssn": 160.9,
+      "max_sd": 22.5,
+      "max_definitive": 1,
+      "rise_years": 4.833,
+      "length_years": null
+    }
+  ],
+  "wso": {
+    "source_url": "http://wso.stanford.edu/Polar.html",
+    "last_updated_header": "Last updated Mon Aug 10 17:27:49 UTC 2026",
+    "n_valid_records": 1795,
+    "first_date": "1976-05-31",
+    "last_valid_date": "2026-01-09",
+    "cycles_21_to_25": [
+      {
+        "cycle": 21,
+        "silso_min_dec_year": 1976.25,
+        "peak_abs_Avgf_G": 1.01,
+        "peak_signed_Avgf_G": 1.01,
+        "peak_Avgf_date": "1976-05-31",
+        "peak_abs_Avg_raw_G": 1.14,
+        "peak_Avg_raw_date": "1976-07-30",
+        "at_min_date": "1976-05-31",
+        "at_min_abs_Avgf_G": 1.01,
+        "at_min_signed_Avgf_G": 1.01,
+        "at_min_abs_Avg_raw_G": 1.08,
+        "pm05yr_mean_abs_Avgf_G": 0.9862,
+        "pm05yr_mean_abs_Avg_raw_G": 1.0446,
+        "pm05yr_count": 13,
+        "lead_profile_abs_Avgf_G": {
+          "0": 1.005
+        },
+        "reversals": {}
+      },
+      {
+        "cycle": 22,
+        "silso_min_dec_year": 1986.71,
+        "peak_abs_Avgf_G": 1.31,
+        "peak_signed_Avgf_G": -1.31,
+        "peak_Avgf_date": "1985-04-04",
+        "peak_abs_Avg_raw_G": 1.4,
+        "peak_Avg_raw_date": "1986-05-29",
+        "at_min_date": "1986-09-16",
+        "at_min_abs_Avgf_G": 1.28,
+        "at_min_signed_Avgf_G": -1.28,
+        "at_min_abs_Avg_raw_G": 1.21,
+        "pm05yr_mean_abs_Avgf_G": 1.2714,
+        "pm05yr_mean_abs_Avg_raw_G": 1.2692,
+        "pm05yr_count": 37,
+        "lead_profile_abs_Avgf_G": {
+          "0": 1.2758,
+          "1": 1.3017,
+          "2": 1.2416,
+          "3": 1.0128,
+          "4": 0.6889,
+          "5": 0.5244
+        },
+        "reversals": {
+          "N_reversals": [
+            {
+              "date": "1979-12-12",
+              "dec_year": 1979.9377,
+              "from": 0.02,
+              "to": -0.01
+            }
+          ],
+          "S_reversals": [
+            {
+              "date": "1980-04-20",
+              "dec_year": 1980.30202,
+              "from": 0.0,
+              "to": 0.01
+            }
+          ],
+          "Avg_reversals": [
+            {
+              "date": "1980-01-31",
+              "dec_year": 1980.0639,
+              "from": 0.01,
+              "to": -0.02
+            }
+          ]
+        }
+      },
+      {
+        "cycle": 23,
+        "silso_min_dec_year": 1996.37,
+        "peak_abs_Avgf_G": 1.04,
+        "peak_signed_Avgf_G": 1.04,
+        "peak_Avgf_date": "1994-06-26",
+        "peak_abs_Avg_raw_G": 1.25,
+        "peak_Avg_raw_date": "1994-04-27",
+        "at_min_date": "1996-05-16",
+        "at_min_abs_Avgf_G": 0.93,
+        "at_min_signed_Avgf_G": 0.93,
+        "at_min_abs_Avg_raw_G": 0.94,
+        "pm05yr_mean_abs_Avgf_G": 0.9419,
+        "pm05yr_mean_abs_Avg_raw_G": 0.9424,
+        "pm05yr_count": 37,
+        "lead_profile_abs_Avgf_G": {
+          "0": 0.9363,
+          "1": 1.0194,
+          "2": 1.0294,
+          "3": 1.0139,
+          "4": 0.9756,
+          "5": 0.3494
+        },
+        "reversals": {
+          "N_reversals": [
+            {
+              "date": "1990-01-18",
+              "dec_year": 1990.04654,
+              "from": 0.0,
+              "to": 0.02
+            }
+          ],
+          "S_reversals": [
+            {
+              "date": "1991-04-03",
+              "dec_year": 1991.2469,
+              "from": 0.02,
+              "to": -0.01
+            }
+          ],
+          "Avg_reversals": [
+            {
+              "date": "1990-01-28",
+              "dec_year": 1990.07392,
+              "from": 0.0,
+              "to": 0.01
+            }
+          ]
+        }
+      },
+      {
+        "cycle": 24,
+        "silso_min_dec_year": 2008.96,
+        "peak_abs_Avgf_G": 0.61,
+        "peak_signed_Avgf_G": -0.61,
+        "peak_Avgf_date": "2006-09-21",
+        "peak_abs_Avg_raw_G": 0.84,
+        "peak_Avg_raw_date": "2006-01-24",
+        "at_min_date": "2008-12-19",
+        "at_min_abs_Avgf_G": 0.54,
+        "at_min_signed_Avgf_G": -0.54,
+        "at_min_abs_Avg_raw_G": 0.59,
+        "pm05yr_mean_abs_Avgf_G": 0.5311,
+        "pm05yr_mean_abs_Avg_raw_G": 0.5319,
+        "pm05yr_count": 36,
+        "lead_profile_abs_Avgf_G": {
+          "0": 0.5356,
+          "1": 0.5339,
+          "2": 0.6083,
+          "3": 0.54,
+          "4": 0.5461,
+          "5": 0.6432
+        },
+        "reversals": {
+          "N_reversals": [
+            {
+              "date": "2000-05-25",
+              "dec_year": 2000.3854,
+              "from": 0.01,
+              "to": -0.01
+            }
+          ],
+          "S_reversals": [],
+          "Avg_reversals": [
+            {
+              "date": "2000-02-15",
+              "dec_year": 2000.12166,
+              "from": 0.0,
+              "to": -0.01
+            }
+          ]
+        }
+      },
+      {
+        "cycle": 25,
+        "silso_min_dec_year": 2019.96,
+        "peak_abs_Avgf_G": 0.65,
+        "peak_signed_Avgf_G": 0.65,
+        "peak_Avgf_date": "2019-05-16",
+        "peak_abs_Avg_raw_G": 0.73,
+        "peak_Avg_raw_date": "2017-03-07",
+        "at_min_date": "2019-12-12",
+        "at_min_abs_Avgf_G": 0.63,
+        "at_min_signed_Avgf_G": 0.63,
+        "at_min_abs_Avg_raw_G": 0.61,
+        "pm05yr_mean_abs_Avgf_G": 0.6238,
+        "pm05yr_mean_abs_Avg_raw_G": 0.6206,
+        "pm05yr_count": 34,
+        "lead_profile_abs_Avgf_G": {
+          "0": 0.6288,
+          "1": 0.6311,
+          "2": 0.64,
+          "3": 0.5544,
+          "4": 0.515,
+          "5": 0.235
+        },
+        "reversals": {
+          "N_reversals": [
+            {
+              "date": "2012-06-11",
+              "dec_year": 2012.44405,
+              "from": 0.0,
+              "to": 0.01
+            },
+            {
+              "date": "2014-02-01",
+              "dec_year": 2014.08333,
+              "from": 0.0,
+              "to": 0.0
+            },
+            {
+              "date": "2014-02-11",
+              "dec_year": 2014.11071,
+              "from": 0.0,
+              "to": -0.01
+            },
+            {
+              "date": "2014-08-20",
+              "dec_year": 2014.63535,
+              "from": 0.0,
+              "to": 0.0
+            },
+            {
+              "date": "2014-08-30",
+              "dec_year": 2014.66273,
+              "from": 0.0,
+              "to": 0.01
+            }
+          ],
+          "S_reversals": [
+            {
+              "date": "2013-07-16",
+              "dec_year": 2013.54107,
+              "from": 0.0,
+              "to": -0.01
+            }
+          ],
+          "Avg_reversals": [
+            {
+              "date": "2013-02-26",
+              "dec_year": 2013.15178,
+              "from": 0.0,
+              "to": 0.0
+            },
+            {
+              "date": "2013-03-08",
+              "dec_year": 2013.18583,
+              "from": 0.0,
+              "to": 0.01
+            }
+          ]
+        }
+      }
+    ],
+    "cycle_25_to_26_status": {
+      "N_reversals": [
+        {
+          "date": "2023-04-25",
+          "dec_year": 2023.31571,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-05-05",
+          "dec_year": 2023.34428,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-05-15",
+          "dec_year": 2023.37166,
+          "from": 0.0,
+          "to": -0.01
+        },
+        {
+          "date": "2023-08-13",
+          "dec_year": 2023.61619,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-08-23",
+          "dec_year": 2023.64357,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-09-02",
+          "dec_year": 2023.6694,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-09-12",
+          "dec_year": 2023.69678,
+          "from": 0.0,
+          "to": 0.01
+        },
+        {
+          "date": "2024-01-20",
+          "dec_year": 2024.05202,
+          "from": 0.0,
+          "to": -0.03
+        }
+      ],
+      "S_reversals": [
+        {
+          "date": "2023-09-12",
+          "dec_year": 2023.69678,
+          "from": 0.0,
+          "to": 0.01
+        }
+      ],
+      "Avg_reversals": [
+        {
+          "date": "2023-09-02",
+          "dec_year": 2023.6694,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-09-12",
+          "dec_year": 2023.69678,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-09-22",
+          "dec_year": 2023.72416,
+          "from": 0.0,
+          "to": 0.0
+        },
+        {
+          "date": "2023-10-02",
+          "dec_year": 2023.75274,
+          "from": 0.0,
+          "to": -0.01
+        }
+      ],
+      "post_reversal_peak_Avgf": {
+        "date": "2025-06-13",
+        "dec_year": 2025.44952,
+        "N_raw_G": -0.32,
+        "S_raw_G": 0.32,
+        "Avg_raw_G": -0.32,
+        "Nf_G": -0.38,
+        "Sf_G": 0.18,
+        "Avgf_G": -0.28
+      },
+      "latest_valid_record": {
+        "date": "2026-01-09",
+        "dec_year": 2026.0219,
+        "N_raw_G": 0.01,
+        "S_raw_G": 0.29,
+        "Avg_raw_G": -0.14,
+        "Nf_G": -0.32,
+        "Sf_G": 0.16,
+        "Avgf_G": -0.24
+      },
+      "quarterly_means_2023_2026": [
+        {
+          "quarter": "2023-Q1",
+          "n": 8,
+          "Nf_mean_G": 0.064,
+          "Sf_mean_G": -0.122,
+          "Avgf_mean_G": 0.095
+        },
+        {
+          "quarter": "2023-Q2",
+          "n": 9,
+          "Nf_mean_G": -0.002,
+          "Sf_mean_G": -0.072,
+          "Avgf_mean_G": 0.036
+        },
+        {
+          "quarter": "2023-Q3",
+          "n": 9,
+          "Nf_mean_G": -0.003,
+          "Sf_mean_G": -0.02,
+          "Avgf_mean_G": 0.009
+        },
+        {
+          "quarter": "2023-Q4",
+          "n": 10,
+          "Nf_mean_G": 0.012,
+          "Sf_mean_G": 0.051,
+          "Avgf_mean_G": -0.019
+        },
+        {
+          "quarter": "2024-Q1",
+          "n": 5,
+          "Nf_mean_G": -0.022,
+          "Sf_mean_G": 0.106,
+          "Avgf_mean_G": -0.064
+        },
+        {
+          "quarter": "2024-Q2",
+          "n": 9,
+          "Nf_mean_G": -0.1,
+          "Sf_mean_G": 0.12,
+          "Avgf_mean_G": -0.112
+        },
+        {
+          "quarter": "2024-Q3",
+          "n": 9,
+          "Nf_mean_G": -0.19,
+          "Sf_mean_G": 0.123,
+          "Avgf_mean_G": -0.159
+        },
+        {
+          "quarter": "2024-Q4",
+          "n": 9,
+          "Nf_mean_G": -0.277,
+          "Sf_mean_G": 0.139,
+          "Avgf_mean_G": -0.208
+        },
+        {
+          "quarter": "2025-Q1",
+          "n": 9,
+          "Nf_mean_G": -0.34,
+          "Sf_mean_G": 0.166,
+          "Avgf_mean_G": -0.251
+        },
+        {
+          "quarter": "2025-Q2",
+          "n": 4,
+          "Nf_mean_G": -0.372,
+          "Sf_mean_G": 0.18,
+          "Avgf_mean_G": -0.275
+        },
+        {
+          "quarter": "2025-Q3",
+          "n": 9,
+          "Nf_mean_G": -0.377,
+          "Sf_mean_G": 0.18,
+          "Avgf_mean_G": -0.279
+        },
+        {
+          "quarter": "2025-Q4",
+          "n": 10,
+          "Nf_mean_G": -0.344,
+          "Sf_mean_G": 0.169,
+          "Avgf_mean_G": -0.256
+        },
+        {
+          "quarter": "2026-Q1",
+          "n": 1,
+          "Nf_mean_G": -0.32,
+          "Sf_mean_G": 0.16,
+          "Avgf_mean_G": -0.24
+        }
+      ]
+    }
+  },
+  "petrovay2020_table1_c21_to_c24": {
+    "cycle": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "ssn_v2": [
+      232.9,
+      212.5,
+      180.3,
+      116.4
+    ],
+    "wso_max_G": [
+      1.07,
+      1.31,
+      1.13,
+      0.63
+    ],
+    "wso_min_G": [
+      1.05,
+      1.28,
+      1.0,
+      0.52
+    ],
+    "D_max_G": [
+      4.19,
+      4.23,
+      3.96,
+      1.95
+    ],
+    "D_min_G": [
+      4.1,
+      3.98,
+      3.01,
+      1.33
+    ]
+  },
+  "published_cycle25_physics_forecasts": [
+    {
+      "ref": "Cameron, Jiang & Sch\u00fcssler (2016) arXiv:1604.05405v1",
+      "type": "SFT (HMI CR2171 -> D_min)",
+      "D_min_pred_G": 2.5,
+      "D_min_2sigma_G": 1.1,
+      "note": "SOLIS CR2171 gave 3.1\u00b11.1 G (2\u03c3); qualitative 'moderate' SSN"
+    },
+    {
+      "ref": "Jiang et al. (2018) arXiv:1807.01543v1",
+      "type": "SFT (CR2198 -> SSN)",
+      "ssn_pred": 125.0,
+      "sigma_1": 16.0,
+      "note": "2\u03c3 range \u00b132 (93-155 in abstract; 125\u00b132 in Sec. 6/caption; Table 2 of Karak lists 124\u00b131)"
+    },
+    {
+      "ref": "Bhowmik & Nandy (2018) via Karak Table 2",
+      "type": "SFT + dynamo",
+      "ssn_pred": 107.63,
+      "sigma_1": 17.0,
+      "note": "Quoted from Karak 2026 Table 2"
+    },
+    {
+      "ref": "Upton & Hathaway (2018) via Karak Table 2",
+      "type": "AFT SFT",
+      "ssn_pred": 107.0,
+      "sigma_1": 17.0,
+      "note": "Quoted from Karak 2026 Table 2"
+    },
+    {
+      "ref": "Labonville et al. (2019) via Petrovay Table 2",
+      "type": "2x2D dynamo DA",
+      "ssn_pred": 89.0,
+      "err_lo": 14.0,
+      "err_hi": 29.0,
+      "note": "Karak Table 2 lists 105 (+29/-14)"
+    },
+    {
+      "ref": "Petrovay (2020) arXiv:1907.02107v2 Table 1 (WSO min)",
+      "type": "Polar precursor",
+      "ssn_pred": 122.7,
+      "sigma_1": 24.8,
+      "note": "Zero-int coef 188.8 * 0.65 G (2019 max |Avgf|); Table 1 prints <161 from upper bound <0.72 G"
+    },
+    {
+      "ref": "Petrovay (2020) arXiv:1907.02107v2 Table 2",
+      "type": "Polar precursor",
+      "ssn_pred": 117.0,
+      "sigma_1": 15.0,
+      "note": "Homogenized polar precursor entry in Table 2"
+    },
+    {
+      "ref": "Svalgaard (2020) via Karak Table 2",
+      "type": "Polar field at min",
+      "ssn_pred": 128.0,
+      "sigma_1": 10.0,
+      "note": "Quoted from Karak 2026 Table 2"
+    },
+    {
+      "ref": "Guo et al. (2021) via Karak Table 2",
+      "type": "Dynamo + polar field",
+      "ssn_pred": 126.0,
+      "sigma_1": null,
+      "note": "Quoted from Karak 2026 Table 2"
+    },
+    {
+      "ref": "Kumar et al. (2022) via Karak Table 2",
+      "type": "Polar field rise rate",
+      "ssn_pred": 137.0,
+      "sigma_1": 23.0,
+      "note": "Quoted from Karak 2026 Table 2"
+    },
+    {
+      "ref": "Upton & Hathaway (2023) via Karak Table 2",
+      "type": "AFT + precursor",
+      "ssn_pred": 134.0,
+      "sigma_1": 8.0,
+      "note": "Quoted from Karak 2026 Table 2"
+    },
+    {
+      "ref": "Petrovay & Nagy (2024) via Karak Table 2",
+      "type": "Algebraic dipole moment",
+      "ssn_pred": 128.0,
+      "sigma_1": 20.0,
+      "note": "Quoted from Karak 2026 Table 2"
+    }
+  ]
+}

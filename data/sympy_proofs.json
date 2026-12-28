@@ -1,0 +1,265 @@
+{
+  "sympy_version": "1.14.0",
+  "n_checks": 43,
+  "all_zero_residual": true,
+  "checks": [
+    {
+      "id": "T1.1",
+      "name": "Integrating factor for 1D SFT radial-field flux",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.2",
+      "name": "Exact Sturm-Liouville self-adjoint reduction of 1D spherical SFT",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.3",
+      "name": "Equilibrium even eigenmode B_0 = exp(Phi_u) has gamma_0 = 0",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.4a",
+      "name": "Flow-1 equatorial divergence Delta_u = 2*u0/R",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.4b",
+      "name": "Flow-1 exact potential Phi_u(lam) = (R*u0/eta)*sin(lam)^2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.4c",
+      "name": "Flow-2 dead-zone equatorial divergence",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.4d",
+      "name": "Flow-4 equatorial divergence = (27/25)*u0/(R*lam_w)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.5",
+      "name": "Exact Lagrangian Gaussian PDE solution (PNY20 Eqs. 16-17)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.6a",
+      "name": "Topknot polar-cap flux Phi_inf = 2*pi*R^2*B_p/(n+1)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.6b",
+      "name": "Topknot dipole-to-flux identity D_inf = (3/(2*pi*R^2))*((n+1)/(n+2))*Phi_inf",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.6c",
+      "name": "Leading bipole transequatorial flux fraction (PNY20 Eq. 23)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.6d",
+      "name": "Exact PNY20 Eq. (25) with spherical 1/cos(lam_0) factor",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.7a",
+      "name": "Equatorial Kramers Gaussian integral = sqrt(pi/(2*Rm0))",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.7b",
+      "name": "Kramers formula matches PNY20 Eq. (25) (n->inf) at low latitude",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.8a",
+      "name": "Exact polar-boundary vanishing of cos(lam)*F(lam) at \u00b1pi/2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T1.8b",
+      "name": "Exact signed magnetic flux conservation of 1D spherical SFT (degree-3 basis)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.1",
+      "name": "Exact Bayes-optimal MMSE shrinkage weight w*(tau)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.2",
+      "name": "Exact irreducible MMSE = sigma_S^2 * (1 - rho_max^2)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.3",
+      "name": "Second derivative of MSE(w) confirming unique global minimum",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.4",
+      "name": "Exact excess MSE of unshrunk predictor w=beta",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.5",
+      "name": "Exact persistence break-even: rho_max^2 - (2*rho_1 - 1) = (MSE_pers - MSE_min)/sigma_S^2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.1a",
+      "name": "Algebraic p=2 fixed point f(S*)=S*",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.1b",
+      "name": "Algebraic p=2 Floquet multiplier f'(S*) = (2 - R0)/R0",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.1c",
+      "name": "Algebraic p=2 second derivative f''(S*) = 2*(R0-4)*sqrt(R0-1)/R0^2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.1d",
+      "name": "Algebraic p=2 inflection check: f''(S*)=0 at R0=4",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.2a",
+      "name": "Gaussian latitude-quenching fixed point f(S*)=S*",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.2b",
+      "name": "Gaussian Floquet multiplier f'(S*) = 1 - 2*ln(R0)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.2c",
+      "name": "Gaussian exact period-doubling bifurcation at R0 = e",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.2d",
+      "name": "Gaussian second derivative f''(S*) = 2*sqrt(gam*ln(R0))*(2*ln(R0)-3)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.2e",
+      "name": "Gaussian f''(S*) strictly negative at R0 = e: -2*sqrt(gam)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.3a",
+      "name": "Geometric variance growth identity (generic lambda_J^2 != 1)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T3.3b",
+      "name": "Geometric variance growth identity (marginal lambda_J^2 = 1)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T4.1",
+      "name": "Exact N=3 (df=1) t-statistic^2 = r^2/(1-r^2)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T4.2",
+      "name": "Exact inverse Pearson r(t, df)^2 identity",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T4.3",
+      "name": "Biased ddof=0 vs ddof=1 residual SD ratio at N=4 is sqrt(3)/2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T5.1",
+      "name": "Exact rogue-BMR relative axial-dipole perturbation",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T5.2",
+      "name": "Exact critical rogue-BMR flux threshold",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "PS.CJS16a",
+      "name": "Var(B_N - B_S) / Var((B_N+B_S)/2) = 4 (rms ratio = 2)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "PS.CJS16b",
+      "name": "Var((B_N - B_S)/2) / Var((B_N+B_S)/2) = 1 (matches +-eps IC)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "PS.Y23a",
+      "name": "Yeates+ 2023 Eq. (35) with a=(3/4pi)(n+1)/(n+2) is exactly 1/2 of exact f_inf",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "PS.Y23b",
+      "name": "Yeates+ 2023 Eq. (48) (dropped a) is exactly 2*pi/3 times topknot exact f_inf",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "PS.Y23c",
+      "name": "Yeates+ 2023 Eq. (48) / Eq. (35)|_{n->inf} = 4*pi/3",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "PS.Y23d",
+      "name": "Yeates+ 2023 Eq. (38) / Hathaway (1994) = 1/dt^2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    }
+  ]
+}

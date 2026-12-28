@@ -1,0 +1,14 @@
+PC-768 Partial Result Repository License
+
+Code (files under src/ and verify.sh):
+  Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0
+
+Text and derived data (README.md, proof.md, log.md, check_output.txt,
+manifest.json, data/*.json, and trace/events.jsonl):
+  Creative Commons Attribution 4.0 International (CC BY 4.0)
+  https://creativecommons.org/licenses/by/4.0/
+
+Third-party primary sources and observatory series (SILSO V2.0, WSO Polar
+Field, and arXiv preprints cited in proof.md) are NOT redistributed in this
+repository and remain under their respective original licenses and terms.

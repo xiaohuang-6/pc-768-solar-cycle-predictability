@@ -1,0 +1,101 @@
+{
+  "excluded": [
+    "check_output.txt",
+    "manifest.json"
+  ],
+  "files": {
+    "LICENSE": {
+      "bytes": 614,
+      "sha256": "4a67aab8494d56d547d92da0aecb6c420f2e7af42c1975ff9646391bdd4f7767"
+    },
+    "README.md": {
+      "bytes": 8477,
+      "sha256": "b81e2fb45e6cd819b1339225abf67338d88ff862b8083b2246c7aa9346275de1"
+    },
+    "data/arb_cert.json": {
+      "bytes": 44270,
+      "sha256": "7dd14f176f5328daddc122c3887e5499256235ed3e8d1fc6f8fdd3e3e445cca3"
+    },
+    "data/cpp17_crosscheck.json": {
+      "bytes": 2728,
+      "sha256": "52b1905628999bec92a3ebd921de8e8453cbb8de9b33b67003fa0d464d5952bb"
+    },
+    "data/karak_table2_audit.json": {
+      "bytes": 33134,
+      "sha256": "a037c68e0a2e52c197764fc9d26b00bc6c523bb5557cba52c8d64456943582e9"
+    },
+    "data/observation_audit.json": {
+      "bytes": 7416,
+      "sha256": "f1df44346dec233b645377cfbb5328a6a943478e09060f24cd7a3d212ec39b18"
+    },
+    "data/primary_source_audit.json": {
+      "bytes": 10341,
+      "sha256": "44b53f8c426dd7e48ab9ecd009db259c8dffa7696f15772f6f66a40f8ef1a274"
+    },
+    "data/silso_wso_summary.json": {
+      "bytes": 22327,
+      "sha256": "425dc32533e16a881fafc89a40f5f8419b35c40f7f416671525271ae5b52ab1b"
+    },
+    "data/sympy_proofs.json": {
+      "bytes": 7409,
+      "sha256": "dfa5c2c4114241bf7adb70e4c0962d30ed1c93e489bffb54811243464d9e20b2"
+    },
+    "log.md": {
+      "bytes": 6289,
+      "sha256": "b09fae790e6e80fa5537d8560d435b9fbad0979003e71833de396d28d79fb77a"
+    },
+    "proof.md": {
+      "bytes": 24925,
+      "sha256": "c632142a08dddfe89c5ad1c060b608e4e1e49c5f686c559e53d3f27ff2788b94"
+    },
+    "src/arb_solar_cert.py": {
+      "bytes": 28409,
+      "sha256": "599b068c05452162a972273520f70c44f3e7ac7fd03da0e2b2d8641ccade3b69"
+    },
+    "src/audit_observations.py": {
+      "bytes": 14157,
+      "sha256": "e656ffc525ff074769af7a280d0c9065b4bae5b0a964805b27e36e1b48e57b3b"
+    },
+    "src/audit_primary_sources.py": {
+      "bytes": 14344,
+      "sha256": "04f0ed7e314a3b8fd5b30af63ed942bf05df1d589800286f7b55a97a152c0514"
+    },
+    "src/build_data.py": {
+      "bytes": 19037,
+      "sha256": "95036107271ba0c3b8e7c643f2f22e1ed691cae9e6b6a2f6f207bc9726d34b22"
+    },
+    "src/build_manifest.py": {
+      "bytes": 2015,
+      "sha256": "5d5c83b473614d3ea989552367afba1484f9c572a70adb01fc28f87acbd895c9"
+    },
+    "src/build_trace.py": {
+      "bytes": 4695,
+      "sha256": "025c789446e3b72db108e065abcc0959a94cf46d073373b2a93bf962f709c14b"
+    },
+    "src/common_guard.py": {
+      "bytes": 782,
+      "sha256": "ab6f7a6b567fe45ee91ba64031f8cc635ec792c141aacad6bad39551ef60350a"
+    },
+    "src/cpp17_solar_crosscheck.cpp": {
+      "bytes": 19455,
+      "sha256": "293499087e08d96529f0df550a275474728f2f77746afdd12b1fad3b44e33ec6"
+    },
+    "src/sympy_solar_proofs.py": {
+      "bytes": 17743,
+      "sha256": "5888af329633f873c29fe28e9292389fc4be223ac2744dba70a1e401928cc061"
+    },
+    "src/tamper_and_leak_checks.py": {
+      "bytes": 12609,
+      "sha256": "80763470e0e8a904fb19c48156734c60f87f0facc44bdb863c325c1fcb49c4cc"
+    },
+    "trace/events.jsonl": {
+      "bytes": 268320,
+      "sha256": "2d8573a14d21849faa5b37b521d641abfcd62aa1a24b0b632a151f704bc8f0d7"
+    },
+    "verify.sh": {
+      "bytes": 1999,
+      "sha256": "2ad69ea2a897f5520d8326c775d957654ba6e1677d5ea5edcb7b2656b603db73"
+    }
+  },
+  "n_files": 23
+}
