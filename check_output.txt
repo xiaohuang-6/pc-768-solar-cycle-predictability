@@ -9,9 +9,9 @@ OBS_AUDIT_VERIFIED scaled_mean=132.2068 c25_obs=160.9
 PRIMARY_AUDIT_VERIFIED calc=9 disc=7 manual=9
 FORBIDDEN_FILES=0
 LEAK_HITS=0
-MD_MATH proof.md: $$=24 $=810 balanced=True
-MD_MATH README.md: $$=0 $=168 balanced=True
-MD_MATH log.md: $$=0 $=42 balanced=True
+MD_MATH proof.md: $$=24 $=862 balanced=True
+MD_MATH README.md: $$=0 $=176 balanced=True
+MD_MATH log.md: $$=0 $=66 balanced=True
 LEAK README.md:71
 TAMPER_TESTS_REJECTED=28/28
 PYC_COUNT_AFTER=0

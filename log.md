@@ -30,3 +30,14 @@ Chronological record of research steps, caught bugs, fixes, and verification sta
 - **Observational & Primary-Source Audits:** Live SILSO V2.0 (25 cycles), WSO 20 nHz (1,795 records, Cycles 21–25 + Cycle 26 status through `2026-01-09`), Petrovay (2020) Table 1, Karak (2026) Table 2 (`134` rows), and `9` calculated / `9` manual-reading primary-source checks.
 - **Adversarial Tamper & Hygiene Suite:** `28/28` copy-and-corrupt tamper tests rejected (including `python3 -O` and `PYTHONOPTIMIZE=1/2` refusal across 6 scripts), `PYC_COUNT=0`, `FORBIDDEN_FILES=0`, `LEAK_HITS=0`, balanced `$$` and `$` delimiters in all Markdown files.
 - **Determinism & Clean-Clone Replay:** Double-run `verify.sh` byte-identical, followed by fresh remote clean-clone replay matching byte-for-byte.
+
+## 4. Revision 1 (Review Fixes)
+
+1. **Matched LOOCV climatology & persistence benchmark (`src/audit_observations.py`, `proof.md` §5.2, `README.md`):**
+   - Previous text quoted the in-sample Cycles 21–25 SD (`40.65` SSN, target included in mean) against LOOCV WSO precursors and compared Cycles 22–25 persistence (`43.35` SSN) without explicitly matching target cycles.
+   - Added exact LOOCV climatology (each target excluded from its own mean): `50.81` SSN on Cycles 21–25 (exact $\frac{5}{4}\times 40.6515$, asserted in code), `57.83` on Cycles 1–25, `58.58` on Cycles 2–25, and `46.47` (`46.40` C22–25 only) on Cycles 22–25.
+   - Added matched target-cycle persistence on Cycles 21–25 (`51.65` SSN using official SILSO Cycle 20 peak `156.6` for Cycle 21) alongside Cycles 22–25 persistence (`43.35` SSN) and WSO LOOCV RMSEs restricted to target Cycles 22–25 (`37.37/36.25`, `40.30/37.54`, `40.76/37.05`). Added causal Cycle 25 climatology (`185.53`, err `-24.63`).
+   - Replaced the "tie climatology" phrasing with an explicit statistical caveat that all three WSO metrics fail $p < 0.05$ (`0.0669–0.1082`), span `204–415` SSN in causal 95% PIs, and five cycles are far too few to establish or rule out skill either way.
+2. **Rogue active-region dipole-perturbation ratios including $\cos\lambda$ (`src/arb_solar_cert.py`, `proof.md` §6, `README.md`):**
+   - Clarified that `25.317` ($5^\circ/20^\circ$), `1261.6` ($5^\circ/30^\circ$), and `4.372` ($15^\circ/20^\circ$) are ratios of the transfer factor $f_\infty^{\mathrm{KM}}$ alone.
+   - Added 80-dps Arb certified dipole-perturbation ratios for identical bipoles carrying $\cos\lambda_0$ (asserted equal to $\Phi_{\mathrm{crit}}(\lambda_2)/\Phi_{\mathrm{crit}}(\lambda_1)$): `26.84×` ($5^\circ/20^\circ$), `1451.2×` ($5^\circ/30^\circ$), and `4.49×` ($15^\circ/20^\circ$).

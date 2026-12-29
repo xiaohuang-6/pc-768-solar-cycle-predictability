@@ -41,11 +41,31 @@ def compute_audit() -> dict:
     rho1_all, p_rho1_all = stats.pearsonr(y_prev, y_next)
     pers_rmse_all = float(np.sqrt(np.mean((y_next - y_prev) ** 2)))
     clim_rmse_all = float(np.sqrt(np.mean((y_next - np.mean(peaks_all)) ** 2)))
+    # LOOCV climatology (each target cycle left out of the 25-cycle mean)
+    clim_loo_err_all_25 = np.array([peaks_all[i] - np.mean(np.delete(peaks_all, i)) for i in range(25)])
+    clim_loocv_rmse_c1_25 = float(np.sqrt(np.mean(clim_loo_err_all_25 ** 2)))
+    clim_loocv_rmse_c2_25 = float(np.sqrt(np.mean(clim_loo_err_all_25[1:] ** 2)))
 
     # Modern WSO era (Cycles 21-25, N=5)
     peaks_21_25 = peaks_all[20:25]
+    peaks_20_24 = peaks_all[19:24]  # preceding peaks for C21-C25 (uses C20=156.6 for C21)
+    assert math.isclose(peaks_all[19], 156.6, abs_tol=1e-9), "Cycle 20 peak mismatch"
+    pers_rmse_21_25 = float(np.sqrt(np.mean((peaks_21_25 - peaks_20_24) ** 2)))
     pers_rmse_22_25 = float(np.sqrt(np.mean((peaks_21_25[1:] - peaks_21_25[:-1]) ** 2)))
     clim_rmse_21_25 = float(np.sqrt(np.mean((peaks_21_25 - np.mean(peaks_21_25)) ** 2)))
+    # Strict LOOCV climatology: each target cycle left out of its own mean
+    clim_loo_err_21_25 = np.array([peaks_21_25[i] - np.mean(np.delete(peaks_21_25, i)) for i in range(5)])
+    clim_loocv_rmse_21_25 = float(np.sqrt(np.mean(clim_loo_err_21_25 ** 2)))
+    assert math.isclose(clim_loocv_rmse_21_25, (5.0 / 4.0) * clim_rmse_21_25, rel_tol=0.0, abs_tol=1e-12)
+    # Matching target Cycles 22-25 (N=4) using same C21-25 leave-one-out fold structure
+    clim_loocv_21_25_on_22_25 = float(np.sqrt(np.mean(clim_loo_err_21_25[1:] ** 2)))
+    # Also LOOCV climatology strictly within Cycles 22-25 (N=4, 3-cycle mean)
+    peaks_22_25 = peaks_21_25[1:]
+    clim_loo_err_22_25_only = np.array([peaks_22_25[i] - np.mean(np.delete(peaks_22_25, i)) for i in range(4)])
+    clim_loocv_rmse_22_25_only = float(np.sqrt(np.mean(clim_loo_err_22_25_only ** 2)))
+    # Causal Cycle 25 climatology prediction (mean of Cycles 21-24)
+    clim_causal_c25_pred = float(np.mean(peaks_21_25[:4]))
+    clim_causal_c25_err = float(peaks_21_25[4] - clim_causal_c25_pred)
 
     # WSO live series precursor audit (Cycles 21-25, N=5)
     wso_c = sw["wso"]["cycles_21_to_25"]
@@ -76,6 +96,8 @@ def compute_audit() -> dict:
             loo_err_ols.append(float(y[i] - (sl_m * x[i] + ic_m)))
         loo_rmse0 = float(np.sqrt(np.mean(np.array(loo_err0) ** 2)))
         loo_rmse_ols = float(np.sqrt(np.mean(np.array(loo_err_ols) ** 2)))
+        loo_rmse0_22_25 = float(np.sqrt(np.mean(np.array(loo_err0[1:]) ** 2)))
+        loo_rmse_ols_22_25 = float(np.sqrt(np.mean(np.array(loo_err_ols[1:]) ** 2)))
         # Strict causal prediction of Cycle 25 trained ONLY on Cycles 21-24
         c24_m = float(np.dot(x[:4], y[:4]) / np.dot(x[:4], x[:4]))
         pred25_0 = c24_m * float(x[4])
@@ -100,6 +122,8 @@ def compute_audit() -> dict:
             "ols_se_resid": round(rms_ols_df, 4),
             "loocv_rmse_zero_int": round(loo_rmse0, 4),
             "loocv_rmse_ols": round(loo_rmse_ols, 4),
+            "loocv_rmse_zero_int_c22_to_c25": round(loo_rmse0_22_25, 4),
+            "loocv_rmse_ols_c22_to_c25": round(loo_rmse_ols_22_25, 4),
             "causal_c25_pred_zero_int": round(pred25_0, 2),
             "causal_c25_err_zero_int": round(float(y[4] - pred25_0), 2),
             "causal_c25_pi95_hw_zero_int": round(pi95_hw_0, 2),
@@ -232,8 +256,18 @@ def compute_audit() -> dict:
             "lag1_autocorr_p": round(float(p_rho1_all), 6),
             "persistence_rmse_c2_to_c25": round(pers_rmse_all, 4),
             "climatology_rmse_c2_to_c25": round(clim_rmse_all, 4),
+            "climatology_loocv_rmse_c1_to_c25": round(clim_loocv_rmse_c1_25, 4),
+            "climatology_loocv_rmse_c2_to_c25": round(clim_loocv_rmse_c2_25, 4),
+            "persistence_rmse_c21_to_c25_using_c20": round(pers_rmse_21_25, 4),
             "persistence_rmse_c22_to_c25": round(pers_rmse_22_25, 4),
             "climatology_rmse_c21_to_c25": round(clim_rmse_21_25, 4),
+            "climatology_loocv_rmse_c21_to_c25": round(clim_loocv_rmse_21_25, 4),
+            "climatology_loocv_c21_25_rmse_on_c22_to_c25": round(clim_loocv_21_25_on_22_25, 4),
+            "climatology_loocv_rmse_c22_to_c25_only": round(clim_loocv_rmse_22_25_only, 4),
+            "climatology_causal_c25_pred_c21_to_c24": round(clim_causal_c25_pred, 4),
+            "climatology_causal_c25_err_c21_to_c24": round(clim_causal_c25_err, 4),
+            "climatology_insample_note": "climatology_rmse_c2_to_c25 and climatology_rmse_c21_to_c25 include the target cycle in the mean (in-sample); use *_loocv_* for fair comparison with LOOCV precursors.",
+            "cycle20_peak_ssn": 156.6,
             "cycle24_peak_ssn": 116.4,
             "cycle25_peak_ssn": 160.9,
             "cycle25_peak_sd": 22.5,

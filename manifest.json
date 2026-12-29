@@ -9,12 +9,12 @@
       "sha256": "4a67aab8494d56d547d92da0aecb6c420f2e7af42c1975ff9646391bdd4f7767"
     },
     "README.md": {
-      "bytes": 8477,
-      "sha256": "b81e2fb45e6cd819b1339225abf67338d88ff862b8083b2246c7aa9346275de1"
+      "bytes": 9130,
+      "sha256": "5aceae4edf8cbb99b68e5189b0e921995a055e5901c6137f11ded2b81f43abfc"
     },
     "data/arb_cert.json": {
-      "bytes": 44270,
-      "sha256": "7dd14f176f5328daddc122c3887e5499256235ed3e8d1fc6f8fdd3e3e445cca3"
+      "bytes": 44806,
+      "sha256": "79e48bea04ac8065f9825cd269220220bccae60d081b530d72b786ea1dc79ee0"
     },
     "data/cpp17_crosscheck.json": {
       "bytes": 2728,
@@ -25,8 +25,8 @@
       "sha256": "a037c68e0a2e52c197764fc9d26b00bc6c523bb5557cba52c8d64456943582e9"
     },
     "data/observation_audit.json": {
-      "bytes": 7416,
-      "sha256": "f1df44346dec233b645377cfbb5328a6a943478e09060f24cd7a3d212ec39b18"
+      "bytes": 8354,
+      "sha256": "123e1051e1a92d714195c44a7213e65cba65e114132e5cbba8af8cff8cbebcd4"
     },
     "data/primary_source_audit.json": {
       "bytes": 10341,
@@ -41,20 +41,20 @@
       "sha256": "dfa5c2c4114241bf7adb70e4c0962d30ed1c93e489bffb54811243464d9e20b2"
     },
     "log.md": {
-      "bytes": 6289,
-      "sha256": "b09fae790e6e80fa5537d8560d435b9fbad0979003e71833de396d28d79fb77a"
+      "bytes": 8150,
+      "sha256": "7603a61341dff43e78cb695b9ba2c9ecee7825b4898cc9e00d1e11717efe46a9"
     },
     "proof.md": {
-      "bytes": 24925,
-      "sha256": "c632142a08dddfe89c5ad1c060b608e4e1e49c5f686c559e53d3f27ff2788b94"
+      "bytes": 26936,
+      "sha256": "9d76ffd44db616f8c52799b4b796ca605c17ab54d8eee4b72aa5b6c68794ffdd"
     },
     "src/arb_solar_cert.py": {
-      "bytes": 28409,
-      "sha256": "599b068c05452162a972273520f70c44f3e7ac7fd03da0e2b2d8641ccade3b69"
+      "bytes": 29399,
+      "sha256": "4bf241e1ae12774f7c50970492bdfdb4a94c638e090d328390640b7a1b4293c5"
     },
     "src/audit_observations.py": {
-      "bytes": 14157,
-      "sha256": "e656ffc525ff074769af7a280d0c9065b4bae5b0a964805b27e36e1b48e57b3b"
+      "bytes": 17039,
+      "sha256": "d174685ec9b4d951b836781024bec56e371701296c5383e46afba8738ed5916a"
     },
     "src/audit_primary_sources.py": {
       "bytes": 14344,

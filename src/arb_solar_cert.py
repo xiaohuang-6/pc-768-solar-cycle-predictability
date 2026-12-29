@@ -624,11 +624,26 @@ def build_cert() -> dict:
     # Flux in Mx: 1 G * cm^2 = 1e-8 Wb; 1 Wb = 1e8 Mx; compute in Mx directly with R_sun_cm = 6.957e10 cm
     R_sun_cm = arb("6.957e10")
     t5_crit = {}
+    t5_phi_crit_arb = {}
     for ld_s in ["5", "10", "15", "20", "30"]:
         lrad = arb(ld_s) * pi / arb(180)
         f_ld = arb(f1["f_km_by_lat_deg"][ld_s]["mid"])
         phi_crit_Mx = arb("0.20") * arb("2.5") * arb(4) * pi * R_sun_cm * R_sun_cm / (arb(3) * d_sep_rad * lrad.cos() * f_ld)
+        t5_phi_crit_arb[ld_s] = phi_crit_Mx
         t5_crit[f"lat_{ld_s}_deg_Mx"] = enc(phi_crit_Mx, 14)
+
+    # Dipole perturbation ratios for identical bipoles include cos(latitude):
+    # Delta D(lat1) / Delta D(lat2) = [f(lat1)*cos(lat1)] / [f(lat2)*cos(lat2)] = Phi_crit(lat2) / Phi_crit(lat1)
+    c5 = (arb(5) * pi / arb(180)).cos()
+    c15 = (arb(15) * pi / arb(180)).cos()
+    c20 = (arb(20) * pi / arb(180)).cos()
+    c30 = (arb(30) * pi / arb(180)).cos()
+    dip_5_20 = (f5 * c5) / (f20 * c20)
+    dip_5_30 = (f5 * c5) / (f30 * c30)
+    dip_15_20 = (f15 * c15) / (f20 * c20)
+    assert abs(dip_5_20 - t5_phi_crit_arb["20"] / t5_phi_crit_arb["5"]) < arb("1e-12")
+    assert abs(dip_5_30 - t5_phi_crit_arb["30"] / t5_phi_crit_arb["5"]) < arb("1e-12")
+    assert abs(dip_15_20 - t5_phi_crit_arb["20"] / t5_phi_crit_arb["15"]) < arb("1e-12")
 
     return {
         "arb_dps": DPS,
@@ -651,6 +666,9 @@ def build_cert() -> dict:
             "ratio_5_to_20_deg": enc(f5 / f20, 14),
             "ratio_5_to_30_deg": enc(f5 / f30, 14),
             "ratio_15_to_20_deg": enc(f15 / f20, 14),
+            "dipole_ratio_5_to_20_deg": enc(dip_5_20, 14),
+            "dipole_ratio_5_to_30_deg": enc(dip_5_30, 14),
+            "dipole_ratio_15_to_20_deg": enc(dip_15_20, 14),
             "phi_crit_20pct_shift_dsep_0p05rad_D2p5G": t5_crit,
         },
     }

@@ -147,17 +147,19 @@ Under the Fisher-$z$ approximation, the minimum population $|\rho|$ detectable a
 
 From official live observatory series (`SN_ms_tot_V2.0.csv`, 3,323 valid smoothed months `1749-07` to `2026-05`, last definitive `2025-12`; `WSO_Polar.html`, 1,795 valid 10-day records `1976-05-31` to `2026-01-09`, header updated `2026-08-10`):
 
-- **SILSO V2.0 Cycles 1–25:** mean peak `178.00`, SD `56.66`, lag-1 autocorrelation $r = 0.2580$ ($p = 0.2235$), climatology RMSE `56.24`, persistence RMSE `68.69` (Cycles 2–25).
-- **Modern WSO era (Cycles 21–25):** Cycle 24 definitive peak = **`116.4 ± 8.2`** (`2014-04`), Cycle 25 definitive peak = **`160.9 ± 22.5`** (`2024-10`). Cycles 21–25 climatology RMSE = **`40.65`**, persistence RMSE = **`43.35`** (Cycles 22–25; Cycle 25 persistence error `+44.5`).
+- **SILSO V2.0 Cycles 1–25:** mean peak `178.00`, SD `56.66`, lag-1 autocorrelation $r = 0.2580$ ($p = 0.2235$). Scoring climatology by leave-one-out cross-validation (each target cycle excluded from the 25-cycle mean) gives LOOCV RMSE **`57.83`** on Cycles 1–25 and **`58.58`** on target Cycles 2–25 (in-sample climatology RMSE `56.24` includes each target cycle in the mean), vs persistence RMSE **`68.69`** on matching target Cycles 2–25.
+- **Modern WSO era (Cycles 21–25):** Cycle 24 definitive peak = **`116.4 ± 8.2`** (`2014-04`), Cycle 25 definitive peak = **`160.9 ± 22.5`** (`2024-10`). On matching target **Cycles 21–25 ($N = 5$)**, LOOCV climatology RMSE (each target cycle left out of the C21–25 mean, exact $\frac{5}{4}\times$ the biased in-sample SD `40.65`) is **`50.81` SSN**, and persistence RMSE (using official SILSO Cycle 20 peak `156.6` to predict Cycle 21) is **`51.65` SSN**. Restricting to **Cycles 22–25 ($N = 4$)** without Cycle 20, persistence RMSE is **`43.35` SSN** (Cycle 25 error `+44.5`), vs LOOCV climatology RMSE **`46.47` SSN** (same C21–25 leave-one-out folds; `46.40` SSN leaving each target out of C22–25 only). For Cycle 25 specifically, causal C21–24 mean climatology predicts `185.53` (error `-24.63`), vs persistence `116.4` (error `+44.5`).
 - **WSO 20 nHz filtered polar field precursor (Cycles 21–25, $N = 5$):**
 
-| Precursor metric | Pearson $r$ | $p_{\text{two}}$ | LOOCV RMSE (zero-int) | LOOCV RMSE (OLS) | Causal C25 pred (zero-int, 95% PI) | Causal C25 pred (OLS, 95% PI) |
+| Precursor / baseline | Pearson $r$ | $p_{\text{two}}$ | LOOCV RMSE C21–25 (zero-int / OLS) | LOOCV RMSE C22–25 (zero-int / OLS) | Causal C25 pred (zero-int, 95% PI) | Causal C25 pred (OLS, 95% PI) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Peak $|B_{\mathrm{avg,f}}|$ near min | $0.7946$ | $0.1082$ | $40.86$ | $40.31$ | $119.78 \pm 108.51$ | $136.71 \pm 207.54$ |
-| $|B_{\mathrm{avg,f}}|$ at SILSO min | $0.8519$ | $0.0669$ | $40.61$ | $39.58$ | $121.83 \pm 101.85$ | $141.12 \pm 172.61$ |
-| $\pm 0.5\,\mathrm{yr}$ mean $|B_{\mathrm{avg,f}}|$ | $0.8392$ | $0.0755$ | $41.82$ | $39.79$ | $121.41 \pm 107.09$ | $141.92 \pm 180.75$ |
+| Peak $|B_{\mathrm{avg,f}}|$ near min | $0.7946$ | $0.1082$ | $40.86$ / $40.31$ | $37.37$ / $36.25$ | $119.78 \pm 108.51$ | $136.71 \pm 207.54$ |
+| $|B_{\mathrm{avg,f}}|$ at SILSO min | $0.8519$ | $0.0669$ | $40.61$ / $39.58$ | $40.30$ / $37.54$ | $121.83 \pm 101.85$ | $141.12 \pm 172.61$ |
+| $\pm 0.5\,\mathrm{yr}$ mean $|B_{\mathrm{avg,f}}|$ | $0.8392$ | $0.0755$ | $41.82$ / $39.79$ | $40.76$ / $37.05$ | $121.41 \pm 107.09$ | $141.92 \pm 180.75$ |
+| LOOCV climatology (mean of others) | — | — | $50.81$ | $46.47$ ($46.40$ C22–25 only) | $185.53$ (err $-24.63$) | — |
+| Persistence (previous cycle peak) | — | — | $51.65$ (uses C20 $=156.6$) | $43.35$ | $116.40$ (err $+44.50$) | — |
 
-All three WSO metrics fail $p < 0.05$ at $N = 5$, tie climatology (`40.65`) and persistence (`43.35`) in LOOCV RMSE, and produce 95% causal prediction intervals spanning `204–415` SSN.
+On both matched target-cycle windows (Cycles 21–25 and Cycles 22–25), the WSO LOOCV RMSEs are numerically lower than LOOCV climatology and persistence. However, all three WSO metrics fail $p < 0.05$ ($p = 0.0669\text{–}0.1082$), their causal Cycle 25 95% prediction intervals span `204–415` SSN, and **five cycles are far too few to establish (or rule out) genuine predictive skill relative to climatology or persistence either way**. (By Section 5.1, 80% power at $N = 5$ requires $|\rho| \ge 0.9627$.)
 
 ### 5.3 Cycle 26 Precursor Status (WSO through `2026-01-09`)
 
@@ -191,7 +193,7 @@ From Theorem 1 and the initial bipole dipole moment $\delta D_1 = \frac{3\Phi d_
 $$\frac{\Delta D_{\mathrm{BMR}}}{D_{\min}} = \frac{3\Phi d_{\mathrm{sep}}\sin\Delta\gamma}{4\pi R_\odot^2 D_{\min}}\,f_\infty^{\mathrm{KM}}(\lambda_0)\cos\lambda_0.$$
 
 For Flow 1 ($u_0 = 11\,\mathrm{m/s}$, $\eta = 250\,\mathrm{km^2/s}$):
-- Relative equatorial sensitivity: $f_\infty^{\mathrm{KM}}(5^\circ)/f_\infty^{\mathrm{KM}}(20^\circ) = \mathbf{25.317}$, $f_\infty^{\mathrm{KM}}(5^\circ)/f_\infty^{\mathrm{KM}}(30^\circ) = \mathbf{1261.6}$, and $f_\infty^{\mathrm{KM}}(15^\circ)/f_\infty^{\mathrm{KM}}(20^\circ) = \mathbf{4.372}$.
+- Relative equatorial sensitivity of identical bipoles (dipole-perturbation ratios carrying $\cos\lambda_0$, equal to $\Phi_{\mathrm{crit}}(\lambda_2)/\Phi_{\mathrm{crit}}(\lambda_1)$): $[f_\infty^{\mathrm{KM}}(5^\circ)\cos 5^\circ]/[f_\infty^{\mathrm{KM}}(20^\circ)\cos 20^\circ] = \mathbf{26.84}$, $[f_\infty^{\mathrm{KM}}(5^\circ)\cos 5^\circ]/[f_\infty^{\mathrm{KM}}(30^\circ)\cos 30^\circ] = \mathbf{1451.2}$, and $[f_\infty^{\mathrm{KM}}(15^\circ)\cos 15^\circ]/[f_\infty^{\mathrm{KM}}(20^\circ)\cos 20^\circ] = \mathbf{4.49}$ (transfer-factor ratios alone: $f_\infty^{\mathrm{KM}}(5^\circ)/f_\infty^{\mathrm{KM}}(20^\circ) = 25.317$, $f_\infty^{\mathrm{KM}}(5^\circ)/f_\infty^{\mathrm{KM}}(30^\circ) = 1261.6$, and $f_\infty^{\mathrm{KM}}(15^\circ)/f_\infty^{\mathrm{KM}}(20^\circ) = 4.372$).
 - Critical flux of a *single* anti-Hale AR ($\sin\Delta\gamma = 1$, $d_{\mathrm{sep}} = 0.05\,\mathrm{rad} \approx 2.9^\circ$, $D_{\min} = 2.5\,\mathrm{G}$) to cause a $20\%$ dipole shift: **`4.22 × 10²² Mx`** at $5^\circ$, `8.33 × 10²² Mx` at $10^\circ$, `2.52 × 10²³ Mx` at $15^\circ$, `1.13 × 10²⁴ Mx` at $20^\circ$, and `6.13 × 10²⁵ Mx` at $30^\circ$.
 
 ---
