@@ -1,6 +1,6 @@
 {
   "sympy_version": "1.14.0",
-  "n_checks": 43,
+  "n_checks": 47,
   "all_zero_residual": true,
   "checks": [
     {
@@ -101,31 +101,55 @@
     },
     {
       "id": "T2.1",
-      "name": "Exact Bayes-optimal MMSE shrinkage weight w*(tau)",
+      "name": "Illustrative Model A (EIV) linear-Gaussian MMSE slope w*",
       "residual": "0",
       "status": "PROVED_ZERO_RESIDUAL"
     },
     {
       "id": "T2.2",
-      "name": "Exact irreducible MMSE = sigma_S^2 * (1 - rho_max^2)",
+      "name": "Illustrative Model A (EIV) MMSE = sigma_S^2 * (1 - rho_max^2)",
       "residual": "0",
       "status": "PROVED_ZERO_RESIDUAL"
     },
     {
       "id": "T2.3",
-      "name": "Second derivative of MSE(w) confirming unique global minimum",
+      "name": "Second derivative of Model A MSE(w) confirming unique global minimum",
       "residual": "0",
       "status": "PROVED_ZERO_RESIDUAL"
     },
     {
       "id": "T2.4",
-      "name": "Exact excess MSE of unshrunk predictor w=beta",
+      "name": "Illustrative Model A (EIV) excess MSE of unshrunk predictor w=beta",
       "residual": "0",
       "status": "PROVED_ZERO_RESIDUAL"
     },
     {
       "id": "T2.5",
-      "name": "Exact persistence break-even: rho_max^2 - (2*rho_1 - 1) = (MSE_pers - MSE_min)/sigma_S^2",
+      "name": "Linear-Gaussian persistence break-even: rho_max^2 - (2*rho_1 - 1) = (MSE_pers - MSE_min)/sigma_S^2",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.6",
+      "name": "Illustrative Model B (indep build-up) MMSE slope w_B* = beta*V_T/(V_T+sigma_obs^2)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.7",
+      "name": "Illustrative Model B (indep build-up) MMSE = sigma_S^2 * (1 - rho_max_B^2)",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.8",
+      "name": "Illustrative Model B excess MSE of w=beta depends only on sigma_obs",
+      "residual": "0",
+      "status": "PROVED_ZERO_RESIDUAL"
+    },
+    {
+      "id": "T2.9",
+      "name": "Unshrunk MSE(beta) matches between Model A and Model B when V_T+sigma_rem^2=sigma_D^2",
       "residual": "0",
       "status": "PROVED_ZERO_RESIDUAL"
     },

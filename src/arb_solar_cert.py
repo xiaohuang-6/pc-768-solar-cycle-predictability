@@ -515,24 +515,31 @@ def build_cert() -> dict:
         "eq48_over_eq35_ninf_4pi_over_3": enc(4 * pi / arb(3), 16),
     }
 
-    # --- T2: Exact Bayes MMSE horizon table (calibrated to illustrative Cycle 21-25 scales) ---
-    # Fiducial: sigma_D = 1.0 G (homogenized), beta = 50 SSN/G, sigma_dyn = 20 SSN, rho_1 = 0.45
+    # --- T2: Illustrative linear-Gaussian MMSE calculations (assumed parameters; NOT an empirical forecast bound) ---
+    # Assumed illustrative scale: sigma_D = 1.0 G, beta = 50 SSN/G, sigma_dyn = 20 SSN.
+    # Uses measured SILSO V2.0 Cycles 1-25 lag-1 autocorrelation from data/observation_audit.json.
+    obs_ref = json.loads((DATA / "observation_audit.json").read_text(encoding="utf-8"))
+    rho1_meas_str = str(obs_ref["silso_v2_climatology_and_persistence"]["lag1_autocorr_r"])
     beta = arb(50)
     sD = arb(1)
     s_dyn = arb(20)
     sS = (beta * beta * sD * sD + s_dyn * s_dyn).sqrt()
     rho0 = beta * sD / sS
-    rho1 = arb("0.45")
-    t2_grid = []
+    rho1 = arb(rho1_meas_str)
+    rho1_old = arb("0.45")
+    rmse_pers = sS * (2 * (1 - rho1)).sqrt()
+    rmse_pers_old = sS * (2 * (1 - rho1_old)).sqrt()
+    t2_eiv_grid = []
+    t2_indep_grid = []
     for sr_s, so_s in [("0.0", "0.05"), ("0.2", "0.10"), ("0.4", "0.10"), ("0.6", "0.15"), ("0.8", "0.15"), ("1.0", "0.20"), ("1.2", "0.20")]:
         sr, so = arb(sr_s), arb(so_s)
         noise_sq = sr * sr + so * so
+        # Model A (EIV): Cov(D_min, dD_rem) = 0
         w_star = beta * sD * sD / (sD * sD + noise_sq)
         rho_max = rho0 / (1 + noise_sq / (sD * sD)).sqrt()
         rmse_min = sS * (1 - rho_max * rho_max).sqrt()
         rmse_unshrunk = (rmse_min * rmse_min + beta * beta * noise_sq * noise_sq / (sD * sD + noise_sq)).sqrt()
-        rmse_pers = sS * (2 * (1 - rho1)).sqrt()
-        t2_grid.append(
+        t2_eiv_grid.append(
             {
                 "sigma_rem_G": sr_s,
                 "sigma_obs_G": so_s,
@@ -542,8 +549,43 @@ def build_cert() -> dict:
                 "rmse_unshrunk_SSN": enc(rmse_unshrunk, 14),
                 "rmse_persistence_SSN": enc(rmse_pers, 14),
                 "beats_persistence": bool(rmse_min < rmse_pers),
+                "unshrunk_below_persistence": bool(rmse_unshrunk < rmse_pers),
             }
         )
+        # Model B (independent forward build-up / Berkson): Cov(D_true, dD_rem) = 0, V_T = sD^2 - s_rem^2
+        vT = sD * sD - sr * sr
+        if vT >= 0:
+            w_b = beta * vT / (vT + so * so)
+            mse_b = (beta - w_b) ** 2 * vT + beta * beta * sr * sr + s_dyn * s_dyn + w_b * w_b * so * so
+            rmse_b = mse_b.sqrt()
+            rho_b = ((beta * beta * vT * vT / (vT + so * so)) / (sS * sS)).sqrt() if vT > 0 else arb(0)
+            mse_unsh_b = beta * beta * (sr * sr + so * so) + s_dyn * s_dyn
+            rmse_unsh_b = mse_unsh_b.sqrt()
+            assert abs(rmse_unsh_b - rmse_unshrunk) < arb("1e-50")
+            t2_indep_grid.append(
+                {
+                    "sigma_rem_G": sr_s,
+                    "sigma_obs_G": so_s,
+                    "var_D_true_G2": enc(vT, 14),
+                    "w_star_SSN_per_G": enc(w_b, 14),
+                    "rho_max": enc(rho_b, 14),
+                    "rmse_min_SSN": enc(rmse_b, 14),
+                    "rmse_unshrunk_SSN": enc(rmse_unsh_b, 14),
+                    "shrinkage_penalty_SSN": enc(rmse_unsh_b - rmse_b, 14),
+                    "rmse_persistence_SSN": enc(rmse_pers, 14),
+                }
+            )
+    t2_meta = {
+        "status": "illustrative_gaussian_calculation_not_empirical_forecast_bound",
+        "assumed_sigma_D_G": "1.0",
+        "assumed_beta_SSN_per_G": "50",
+        "assumed_sigma_dyn_SSN": "20",
+        "measured_silso_c1_25_lag1_rho1": rho1_meas_str,
+        "measured_rho1_persistence_rmse_SSN": enc(rmse_pers, 14),
+        "superseded_assumed_rho1": "0.45",
+        "superseded_assumed_rho1_persistence_rmse_SSN": enc(rmse_pers_old, 14),
+        "model_B_max_feasible_sigma_rem_G": "1.0",
+    }
 
     # --- T3: Exact Babcock-Leighton saturation & period-doubling / Jensen / k-cycle memory ---
     t3_bif = {
@@ -651,7 +693,9 @@ def build_cert() -> dict:
         "T1_kramers_sft_flows": t1_flows,
         "T1_pny20_eq25_constants": pny_a,
         "PS_yeates2023_ratios": y23,
-        "T2_mmse_horizon_grid": t2_grid,
+        "T2_assumptions_metadata": t2_meta,
+        "T2_illustrative_gaussian_eiv_grid": t2_eiv_grid,
+        "T2_illustrative_gaussian_indep_buildup_grid": t2_indep_grid,
         "T3_bifurcation_thresholds": t3_bif,
         "T3_saturation_cases": t3_cases,
         "T4_jiang2018_exact_p": jiang_p,

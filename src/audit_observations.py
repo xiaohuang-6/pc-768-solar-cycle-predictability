@@ -244,6 +244,42 @@ def compute_audit() -> dict:
             "max_frac": round(float(np.max(fr)), 4),
         }
 
+    # Empirical test of remaining build-up uncertainty & independence (Cycles 22-25, N=4)
+    wso_c_lead = [c for c in wso_c if "4" in c["lead_profile_abs_Avgf_G"]]
+    buildup_audit = {}
+    for ref_key in ("lead0", "at_min"):
+        d_min = np.array([
+            c["lead_profile_abs_Avgf_G"]["0"] if ref_key == "lead0" else c["at_min_abs_Avgf_G"]
+            for c in wso_c_lead
+        ], dtype=float)
+        rows = {}
+        for tau in ("1", "2", "3", "4", "5"):
+            d_tau = np.array([c["lead_profile_abs_Avgf_G"][tau] for c in wso_c_lead], dtype=float)
+            rem = d_min - d_tau
+            r_dmin, p_dmin = stats.pearsonr(d_min, rem)
+            r_dtau, p_dtau = stats.pearsonr(d_tau, rem)
+            sl_d, ic_d, r_xy, p_xy, _ = stats.linregress(d_tau, d_min)
+            rows[tau] = {
+                "n_cycles": len(wso_c_lead),
+                "mean_rem_G": round(float(rem.mean()), 4),
+                "sd_rem_ddof0_G": round(float(rem.std(ddof=0)), 4),
+                "sd_rem_ddof1_G": round(float(rem.std(ddof=1)), 4),
+                "var_d_min_ddof1": round(float(np.var(d_min, ddof=1)), 4),
+                "var_d_tau_ddof1": round(float(np.var(d_tau, ddof=1)), 4),
+                "var_rem_ddof1": round(float(np.var(rem, ddof=1)), 4),
+                "cov_d_min_rem_ddof1": round(float(np.cov(d_min, rem, ddof=1)[0, 1]), 4),
+                "r_d_min_rem": round(float(r_dmin), 4),
+                "p_d_min_rem": round(float(p_dmin), 4),
+                "cov_d_tau_rem_ddof1": round(float(np.cov(d_tau, rem, ddof=1)[0, 1]), 4),
+                "r_d_tau_rem": round(float(r_dtau), 4),
+                "p_d_tau_rem": round(float(p_dtau), 4),
+                "r_d_tau_d_min": round(float(r_xy), 4),
+                "p_d_tau_d_min": round(float(p_xy), 4),
+                "ols_slope_d_min_on_d_tau": round(float(sl_d), 4),
+                "ols_intercept_d_min_on_d_tau": round(float(ic_d), 4),
+            }
+        buildup_audit[ref_key] = rows
+
     # Check SILSO lag-1 autocorrelation & Cycle 25 persistence error
     c25_pers_err = float(peaks_all[24] - peaks_all[23])
 
@@ -276,6 +312,11 @@ def compute_audit() -> dict:
         "wso_precursor_audit_c21_to_c25": wso_eval,
         "wso_lead_time_buildup_abs_Avgf_G": lead_means,
         "wso_lead_time_fraction_of_min_field": frac_at_tau,
+        "wso_remaining_buildup_audit_c22_to_c25": {
+            "cycles": [c["cycle"] for c in wso_c_lead],
+            "sample_size_note": "Only N=4 cycles (Cycles 22-25, df=2) have WSO coverage at tau=1..5 yr; power is far too low to distinguish Cov(D_min, rem)=0 (Model A / EIV) from Cov(D_tau, rem)=0 (Model B / independent forward build-up) or to calibrate a forecasting horizon.",
+            "by_reference": buildup_audit,
+        },
         "wso_c25_to_c26_latest": sw["wso"]["cycle_25_to_26_status"]["latest_valid_record"],
         "wso_c25_to_c26_post_rev_peak": sw["wso"]["cycle_25_to_26_status"]["post_reversal_peak_Avgf"],
         "petrovay2020_table1_audit": pt1_audit,

@@ -76,36 +76,33 @@ Two physical consequences follow immediately:
 
 ---
 
-## 3. Theorem 2 — Exact Bayes-Optimal MMSE Error Floor and Lead-Time Horizon
+## 3. Theorem 2 — Illustrative Linear-Gaussian MMSE Algebra (Assumed Parameters; Structural Dependence Sensitivity)
 
-Consider the linear-Gaussian precursor/observation model at lead time $\tau = t_{\min} - t$ before solar minimum:
+> **Scope clarification (Revision 2):** This section is strictly an **illustrative linear-Gaussian calculation with assumed parameters**, **not** an empirical or calibrated solar-cycle forecasting bound. Earlier claims of an operational "irreducible error floor," a "lead-time horizon," unshrunk regression being "worse than persistence" at $\sigma_{\mathrm{rem}} = 1.2\,\mathrm{G}$, and the Section 5.3 Cycle 26 inference from Theorem 2 are **withdrawn**. As shown empirically in Section 5.3, the WSO record has only $N = 4$ cycles (Cycles 22–25) with lead-profile coverage at $\tau = 1\text{–}5\,\mathrm{yr}$, which is far too small to calibrate $\sigma_{\mathrm{rem}}(\tau)$ or distinguish between competing independence assumptions.
 
-$$D_{\min} = \mu_D + \xi_D, \qquad S_{n+1} = \beta D_{\min} + \varepsilon_{\mathrm{dyn}}, \qquad D_{\mathrm{obs}}(t) = D_{\min} - \Delta D_{\mathrm{rem}}(\tau) + \eta_{\mathrm{obs}},$$
+Consider two competing linear-Gaussian covariance structures relating the polar field observed at lead time $\tau$, the final minimum dipole $D_{\min}$ (assumed mean $\mu_D$, variance $\sigma_D^2$), and the next peak $S_{n+1} = \beta D_{\min} + \varepsilon_{\mathrm{dyn}}$ (variance $\sigma_S^2 = \beta^2\sigma_D^2 + \sigma_{\mathrm{dyn}}^2$, independent $\varepsilon_{\mathrm{dyn}}$ and $\eta_{\mathrm{obs}}$):
 
-with independent zero-mean variances $\sigma_D^2$, $\sigma_{\mathrm{dyn}}^2$, $\sigma_{\mathrm{rem}}^2(\tau)$, and $\sigma_{\mathrm{obs}}^2$. Writing $\sigma_S^2 = \beta^2\sigma_D^2 + \sigma_{\mathrm{dyn}}^2$ and $\rho_0^2 = \beta^2\sigma_D^2/\sigma_S^2$, SymPy (`T2.1`–`T2.5`, zero residual) proves:
+- **Model A — Errors-in-variables (EIV; original `T2`):** $D_{\mathrm{obs}}(t) = D_{\min} - \Delta D_{\mathrm{rem}} + \eta_{\mathrm{obs}}$ with $\mathrm{Cov}(D_{\min}, \Delta D_{\mathrm{rem}}) = 0$ (which implies $\mathrm{Cov}(D_{\mathrm{obs}}, \Delta D_{\mathrm{rem}}) = -\sigma_{\mathrm{rem}}^2$). SymPy (`T2.1`–`T2.5`, zero residual) yields:
+  $$w_A^* = \frac{\beta\sigma_D^2}{\sigma_D^2 + \sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2}, \qquad \frac{\partial^2\mathrm{MSE}_A}{\partial w^2} = 2(\sigma_D^2 + \sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2) > 0,$$
+  $$\rho_{\max,A} = \frac{\rho_0}{\sqrt{1 + (\sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2)/\sigma_D^2}}, \qquad \mathrm{MSE}_A(w_A^*) = \sigma_S^2(1 - \rho_{\max,A}^2), \qquad \mathrm{MSE}_A(\beta) - \mathrm{MSE}_A(w_A^*) = \frac{\beta^2(\sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2)^2}{\sigma_D^2 + \sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2},$$
+  where $\rho_0^2 = \beta^2\sigma_D^2/\sigma_S^2$. For lag-1 autocorrelation $\rho_1$ ($\mathrm{MSE}_{\mathrm{pers}} = 2\sigma_S^2(1 - \rho_1)$), $\mathrm{MSE}_A(w_A^*) < \mathrm{MSE}_{\mathrm{pers}} \iff \rho_{\max,A}^2 > 2\rho_1 - 1$.
+- **Model B — Independent forward build-up (Berkson-type):** $D_{\min} = D_{\mathrm{true}}(t) + \Delta D_{\mathrm{rem}}$ and $D_{\mathrm{obs}}(t) = D_{\mathrm{true}}(t) + \eta_{\mathrm{obs}}$ with $\mathrm{Cov}(D_{\mathrm{true}}(t), \Delta D_{\mathrm{rem}}) = 0$ and $V_T = \mathrm{Var}(D_{\mathrm{true}}(t)) = \sigma_D^2 - \sigma_{\mathrm{rem}}^2 > 0$ (feasible only for $\sigma_{\mathrm{rem}} \le \sigma_D$). SymPy (`T2.6`–`T2.9`, zero residual) yields:
+  $$w_B^* = \frac{\beta V_T}{V_T + \sigma_{\mathrm{obs}}^2}, \qquad \rho_{\max,B}^2 = \frac{\beta^2 V_T^2/(V_T + \sigma_{\mathrm{obs}}^2)}{\sigma_S^2}, \qquad \mathrm{MSE}_B(\beta) - \mathrm{MSE}_B(w_B^*) = \frac{\beta^2\sigma_{\mathrm{obs}}^4}{V_T + \sigma_{\mathrm{obs}}^2},$$
+  with the unshrunk MSE matching Model A identically: $\mathrm{MSE}_B(\beta) = \mathrm{MSE}_A(\beta) = \beta^2(\sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2) + \sigma_{\mathrm{dyn}}^2$. Under Model B, $\sigma_{\mathrm{rem}}$ drops out of the shrinkage attenuation altogether, so the penalty for not shrinking depends only on $\sigma_{\mathrm{obs}}$.
 
-1. **Unique global optimal affine shrinkage weight:**
-   $$w^*(\tau) = \frac{\beta\sigma_D^2}{\sigma_D^2 + \sigma_{\mathrm{rem}}^2(\tau) + \sigma_{\mathrm{obs}}^2}, \qquad \frac{\partial^2\mathrm{MSE}}{\partial w^2} = 2(\sigma_D^2 + \sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2) > 0.$$
-2. **Maximum achievable correlation and irreducible RMSE floor:**
-   $$\rho_{\max}(\tau) = \frac{\rho_0}{\sqrt{1 + (\sigma_{\mathrm{rem}}^2(\tau) + \sigma_{\mathrm{obs}}^2)/\sigma_D^2}}, \qquad \mathrm{RMSE}_{\min}(\tau) = \sigma_S\sqrt{1 - \rho_{\max}^2(\tau)}.$$
-3. **Excess MSE penalty of unshrunk plugin regression ($w = \beta$):**
-   $$\mathrm{MSE}(\beta) - \mathrm{MSE}(w^*) = \frac{\beta^2(\sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2)^2}{\sigma_D^2 + \sigma_{\mathrm{rem}}^2 + \sigma_{\mathrm{obs}}^2}.$$
-4. **Persistence break-even threshold** (for lag-1 cycle autocorrelation $\rho_1$, $\mathrm{MSE}_{\mathrm{pers}} = 2\sigma_S^2(1 - \rho_1)$):
-   $$\mathrm{RMSE}_{\min}(\tau) < \mathrm{RMSE}_{\mathrm{pers}} \iff \rho_{\max}^2(\tau) > 2\rho_1 - 1.$$
+For **assumed illustrative parameters** ($\sigma_D = 1.0\,\mathrm{G}$, $\beta = 50\,\mathrm{SSN/G}$, $\sigma_{\mathrm{dyn}} = 20\,\mathrm{SSN}$) and using the **measured SILSO V2.0 Cycles 1–25 lag-1 autocorrelation** $\rho_1 = 0.258006$ (giving illustrative persistence RMSE $\sigma_S\sqrt{2(1-\rho_1)} = \mathbf{65.60\,\mathrm{SSN}}$), 80-digit Arb certification yields:
 
-For fiducial homogenized scale ($\sigma_D = 1.0\,\mathrm{G}$, $\beta = 50\,\mathrm{SSN/G}$, $\sigma_{\mathrm{dyn}} = 20\,\mathrm{SSN}$, $\rho_1 = 0.45$, $\mathrm{RMSE}_{\mathrm{pers}} = 56.48\,\mathrm{SSN}$), 80-digit Arb certification yields:
+| $\sigma_{\mathrm{rem}}$ [G] | $\sigma_{\mathrm{obs}}$ [G] | Model A $w_A^*$ | Model A $\rho_{\max,A}$ | Model A $\mathrm{RMSE}_{\min,A}$ | Model B $w_B^*$ | Model B $\rho_{\max,B}$ | Model B $\mathrm{RMSE}_{\min,B}$ | Unshrunk $\mathrm{RMSE}(\beta)$ (both) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0.0$ | $0.05$ | $49.8753$ | $0.92732$ | $20.1553$ | $49.8753$ | $0.92732$ | $20.1553$ | $20.1556$ |
+| $0.2$ | $0.10$ | $47.6190$ | $0.90610$ | $22.7826$ | $49.4845$ | $0.90502$ | $22.9073$ | $22.9129$ |
+| $0.4$ | $0.10$ | $42.7350$ | $0.85838$ | $27.6269$ | $49.4118$ | $0.84594$ | $28.7177$ | $28.7228$ |
+| $0.6$ | $0.15$ | $36.1664$ | $0.78966$ | $33.0406$ | $48.3019$ | $0.73006$ | $36.8014$ | $36.8273$ |
+| $0.8$ | $0.15$ | $30.0752$ | $0.72010$ | $37.3663$ | $47.0588$ | $0.54045$ | $45.3094$ | $45.3459$ |
+| $1.0$ | $0.20$ | $24.5098$ | $0.65006$ | $40.9208$ | $0.0000$ | $0.00000$ | $53.8516$ | $54.7723$ |
+| $1.2$ | $0.20$ | $20.1613$ | $0.58958$ | $43.4964$ | — ($V_T < 0$) | — | — | $64.0312$ |
 
-| $\sigma_{\mathrm{rem}}$ [G] | $\sigma_{\mathrm{obs}}$ [G] | $w^*$ [SSN/G] | $\rho_{\max}$ | $\mathrm{RMSE}_{\min}$ [SSN] | $\mathrm{RMSE}_{\mathrm{unshrunk}}$ [SSN] |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| $0.0$ | $0.05$ | $49.8753$ | $0.92731$ | $20.1552$ | $20.1556$ |
-| $0.2$ | $0.10$ | $47.6190$ | $0.90610$ | $22.7826$ | $22.9128$ |
-| $0.4$ | $0.10$ | $42.7350$ | $0.85837$ | $27.6269$ | $28.7228$ |
-| $0.6$ | $0.15$ | $36.1664$ | $0.78965$ | $33.0406$ | $36.8272$ |
-| $0.8$ | $0.15$ | $30.0752$ | $0.72009$ | $37.3663$ | $45.3458$ |
-| $1.0$ | $0.20$ | $24.5098$ | $0.65006$ | $40.9207$ | $54.7722$ |
-| $1.2$ | $0.20$ | $20.1613$ | $0.58958$ | $43.4963$ | $64.0312$ |
-
-Cross-check against an independent $200{,}000$-draw C++17 Monte Carlo at $(\sigma_{\mathrm{rem}}, \sigma_{\mathrm{obs}}) = (0.6, 0.15)$: $\mathrm{RMSE}_{\mathrm{MMSE}} = 33.0568$ (theory $33.0406$, $+0.049\%$), $\mathrm{RMSE}_{\mathrm{unshrunk}} = 36.8773$ (theory $36.8272$, $+0.136\%$), $\rho_{\mathrm{obs}} = 0.78912$ (theory $0.78965$), and i.i.d. persistence ($\rho_1 = 0$) gives $75.9813$ vs $\sqrt{2}\sigma_S = 76.1577$. Notice that at large pre-minimum uncertainty ($\sigma_{\mathrm{rem}} = 1.2\,\mathrm{G}$), omitting Bayesian shrinkage inflates RMSE from $43.50$ to $64.03\,\mathrm{SSN}$ ($+47.2\%$, worse than persistence!).
+Cross-check against independent $200{,}000$-draw C++17 Monte Carlo ensembles at $(\sigma_{\mathrm{rem}}, \sigma_{\mathrm{obs}}) = (0.6, 0.15)$: Model A gives $\mathrm{RMSE}_{\mathrm{MMSE}} = 33.0568$ (theory $33.0406$), $\mathrm{RMSE}(\beta) = 36.8773$ (theory $36.8273$), $\rho_{\mathrm{obs}} = 0.78912$ (theory $0.78966$), and i.i.d. persistence ($\rho_1 = 0$) $75.9813$ vs $\sqrt{2}\sigma_S = 76.1577$; Model B gives $\mathrm{RMSE}_{\mathrm{MMSE}} = 36.8078$ (theory $36.8014$), $\mathrm{RMSE}(\beta) = 36.8393$ (theory $36.8273$; shrinkage penalty only $0.0259\,\mathrm{SSN}$!), and $\rho_{\mathrm{obs}} = 0.72901$ (theory $0.73006$). Using the measured SILSO lag-1 autocorrelation ($\rho_1 = 0.258006$) rather than the previously assumed $\rho_1 = 0.45$ raises the model's persistence RMSE from $56.48$ to **$65.60\,\mathrm{SSN}$**, which lies **above** Model A's unshrunk $64.03\,\mathrm{SSN}$ at $(1.2, 0.20)\,\mathrm{G}$; accordingly, the previous "worse than persistence" remark is withdrawn. Moreover, at $\sigma_{\mathrm{rem}} = 1.2\,\mathrm{G} > \sigma_D = 1.0\,\mathrm{G}$, Model B is infeasible ($V_T < 0$).
 
 ---
 
@@ -161,9 +158,21 @@ From official live observatory series (`SN_ms_tot_V2.0.csv`, 3,323 valid smoothe
 
 On both matched target-cycle windows (Cycles 21–25 and Cycles 22–25), the WSO LOOCV RMSEs are numerically lower than LOOCV climatology and persistence. However, all three WSO metrics fail $p < 0.05$ ($p = 0.0669\text{–}0.1082$), their causal Cycle 25 95% prediction intervals span `204–415` SSN, and **five cycles are far too few to establish (or rule out) genuine predictive skill relative to climatology or persistence either way**. (By Section 5.1, 80% power at $N = 5$ requires $|\rho| \ge 0.9627$.)
 
-### 5.3 Cycle 26 Precursor Status (WSO through `2026-01-09`)
+### 5.3 Empirical Remaining Build-Up Check (Cycles 22–25) and Cycle 26 Observational Status
 
-In the WSO 20 nHz filtered record, Cycle 25's polar fields reversed in mid-to-late 2023 (South crossing `0.00 G` on `2023-09-12`; North hovering near `0.00 G` through `2023-05` to `2024-01` before turning cleanly negative). The post-reversal peak magnitude reached `-0.28 G` (`2025-06-13`), and the latest valid record (`2026-01-09`) stands at `Nf = -0.32 G`, `Sf = +0.16 G`, `Avgf = -0.24 G`. Across Cycles 22–25, at $\tau = 4\,\mathrm{yr}$ before minimum the polar field has reached anywhere from `53.8%` to `104.9%` of its minimum value (and `37.3%–119.1%` at $\tau = 5\,\mathrm{yr}$). Combined with Theorem 2, Cycle 26's polar precursor remains firmly inside the high-$\sigma_{\mathrm{rem}}$ pre-minimum horizon.
+From the WSO 20 nHz `lead_profile_abs_Avgf_G` series (`data/observation_audit.json`, `lead0` reference $|B_{\mathrm{avg,f}}(t_{\min})|$ vs $|B_{\mathrm{avg,f}}(t_{\min}-\tau)|$, $N = 4$ cycles: 22–25; `at_min` reference is nearly identical), the empirical remaining build-up $\Delta D_{\mathrm{rem}}(\tau) = D_{\min} - D(\tau)$ behaves as follows:
+
+| Lead $\tau$ [yr] | Mean $\Delta D_{\mathrm{rem}}$ [G] | SD $\Delta D_{\mathrm{rem}}$ (`ddof=1`) [G] | `Var(D_tau)` [$\mathrm{G}^2$] | $r(D_{\min}, \Delta D_{\mathrm{rem}})$ ($p$) [Model A test] | $r(D_\tau, \Delta D_{\mathrm{rem}})$ ($p$) [Model B test] | $r(D_\tau, D_{\min})$ ($p$) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $1$ | $-0.0274$ | $0.0391$ | $0.1262$ | $-0.4806$ ($0.5194$) | $-0.5630$ ($0.4370$) | $+0.9953$ ($0.0047$) |
+| $2$ | $-0.0357$ | $0.0582$ | $0.0948$ | $+0.5309$ ($0.4691$) | $+0.3884$ ($0.6116$) | $+0.9871$ ($0.0129$) |
+| $3$ | $+0.0639$ | $0.1466$ | $0.0725$ | $+0.6229$ ($0.3771$) | $+0.2305$ ($0.7695$) | $+0.9048$ ($0.0952$) |
+| $4$ | $+0.1627$ | $0.2905$ | $0.0442$ | $+0.7829$ ($0.2171$) | $-0.1347$ ($0.8653$) | $+0.5110$ ($0.4890$) |
+| $5$ | $+0.4061$ | $0.3724$ | $0.0329$ | $+0.8738$ ($0.1262$) | $-0.4399$ ($0.5601$) | $+0.0523$ ($0.9477$) |
+
+With only $N = 4$ cycles (`df = 2`), **none** of the independence tests reach statistical significance ($p \in [0.1262, 0.8653]$ across $\tau = 1\text{–}5\,\mathrm{yr}$ for both Model A and Model B), so the data cannot distinguish the two covariance structures or calibrate a forecasting horizon. Qualitatively, the rise in $\mathrm{SD}(\Delta D_{\mathrm{rem}})$ from $0.039\,\mathrm{G}$ ($\tau = 1$) to $0.372\,\mathrm{G}$ ($\tau = 5$), the growth of `Var(D_tau)` toward `Var(D_min) = 0.1121 G^2`, and the positive point estimates $r(D_{\min}, \Delta D_{\mathrm{rem}}) = +0.62\text{ to }+0.87$ at $\tau = 3\text{–}5\,\mathrm{yr}$ are at least as suggestive of forward build-up (Model B) as of Model A.
+
+**Cycle 26 observational status (WSO through `2026-01-09`):** In the WSO 20 nHz filtered record, Cycle 25's polar fields reversed in mid-to-late 2023 (South crossing `0.00 G` on `2023-09-12`; North hovering near `0.00 G` through `2023-05` to `2024-01` before turning cleanly negative). The post-reversal peak magnitude reached `-0.28 G` (`2025-06-13`), and the latest valid record (`2026-01-09`) stands at `Nf = -0.32 G`, `Sf = +0.16 G`, `Avgf = -0.24 G`. Across Cycles 22–25 (`N = 4`), at $\tau = 4\,\mathrm{yr}$ before minimum the polar field spanned `53.8%–104.9%` of its minimum value (`37.3%–119.1%` at $\tau = 5\,\mathrm{yr}$). No quantitative Theorem 2 horizon inference is drawn for Cycle 26; Cycle 26's polar-field evolution remains an open observational datum.
 
 ### 5.4 Published Cycle 25 Forecast Calibration Audit (`arXiv:2604.16183v2` Table 2)
 

@@ -152,34 +152,49 @@ def run_all_proofs() -> dict:
     rec("T1.8b", "Exact signed magnetic flux conservation of 1D spherical SFT (degree-3 basis)", net_rate_poly)
 
     # ------------------------------------------------------------------
-    # T2: Exact Bayes-optimal MMSE polar-field precursor & horizon theorem
+    # T2: Illustrative linear-Gaussian MMSE algebra (assumed parameters;
+    #     both Model A / EIV and Model B / independent forward build-up)
     # ------------------------------------------------------------------
     beta, sD, s_rem, s_obs, s_dyn, rho1 = sp.symbols(
         "beta sigma_D sigma_rem sigma_obs sigma_dyn rho_1", positive=True, real=True
     )
     w = sp.Symbol("w", real=True)
     sS_sq = beta**2 * sD**2 + s_dyn**2
-    # MSE(w) = E[(beta*D + eps_dyn - w*(D - dD_rem + eta_obs))^2]
+    # Model A (EIV): D_obs = D_min - dD_rem + eta_obs, Cov(D_min, dD_rem) = 0
     mse_w = (beta - w) ** 2 * sD**2 + s_dyn**2 + w**2 * (s_rem**2 + s_obs**2)
     w_star = sp.solve(sp.diff(mse_w, w), w)[0]
     w_target = beta * sD**2 / (sD**2 + s_rem**2 + s_obs**2)
-    rec("T2.1", "Exact Bayes-optimal MMSE shrinkage weight w*(tau)", w_star - w_target)
+    rec("T2.1", "Illustrative Model A (EIV) linear-Gaussian MMSE slope w*", w_star - w_target)
     mse_min = sp.simplify(mse_w.subs(w, w_star))
     rho0_sq = beta**2 * sD**2 / sS_sq
     rho_max_sq = rho0_sq / (1 + (s_rem**2 + s_obs**2) / sD**2)
-    rec("T2.2", "Exact irreducible MMSE = sigma_S^2 * (1 - rho_max^2)", mse_min - sS_sq * (1 - rho_max_sq))
+    rec("T2.2", "Illustrative Model A (EIV) MMSE = sigma_S^2 * (1 - rho_max^2)", mse_min - sS_sq * (1 - rho_max_sq))
     # Optimality convexity check: d^2(MSE)/dw^2 = 2*(sD^2 + s_rem^2 + s_obs^2) > 0
-    rec("T2.3", "Second derivative of MSE(w) confirming unique global minimum", sp.diff(mse_w, w, 2) - 2 * (sD**2 + s_rem**2 + s_obs**2))
+    rec("T2.3", "Second derivative of Model A MSE(w) confirming unique global minimum", sp.diff(mse_w, w, 2) - 2 * (sD**2 + s_rem**2 + s_obs**2))
     # Unshrunk plugin (w = beta) excess MSE penalty
     excess_unshrunk = sp.simplify(mse_w.subs(w, beta) - mse_min)
     rec(
         "T2.4",
-        "Exact excess MSE of unshrunk predictor w=beta",
+        "Illustrative Model A (EIV) excess MSE of unshrunk predictor w=beta",
         excess_unshrunk - beta**2 * (s_rem**2 + s_obs**2) ** 2 / (sD**2 + s_rem**2 + s_obs**2),
     )
     # Break-even vs persistence: MSE_pers = 2*sigma_S^2*(1 - rho1)
     mse_pers = 2 * sS_sq * (1 - rho1)
-    rec("T2.5", "Exact persistence break-even: rho_max^2 - (2*rho_1 - 1) = (MSE_pers - MSE_min)/sigma_S^2", (mse_pers - mse_min) / sS_sq - (rho_max_sq - (2 * rho1 - 1)))
+    rec("T2.5", "Linear-Gaussian persistence break-even: rho_max^2 - (2*rho_1 - 1) = (MSE_pers - MSE_min)/sigma_S^2", (mse_pers - mse_min) / sS_sq - (rho_max_sq - (2 * rho1 - 1)))
+    # Model B (independent forward build-up / Berkson): D_min = D_true + dD_rem,
+    # Cov(D_true, dD_rem) = 0, V_T = Var(D_true) = sigma_D^2 - sigma_rem^2 > 0
+    vT = sp.Symbol("V_T", positive=True, real=True)
+    sS_B_sq = beta**2 * (vT + s_rem**2) + s_dyn**2
+    mse_B = (beta - w) ** 2 * vT + beta**2 * s_rem**2 + s_dyn**2 + w**2 * s_obs**2
+    w_star_B = sp.solve(sp.diff(mse_B, w), w)[0]
+    w_target_B = beta * vT / (vT + s_obs**2)
+    rec("T2.6", "Illustrative Model B (indep build-up) MMSE slope w_B* = beta*V_T/(V_T+sigma_obs^2)", w_star_B - w_target_B)
+    mse_min_B = sp.simplify(mse_B.subs(w, w_star_B))
+    rho_max_B_sq = (beta**2 * vT**2 / (vT + s_obs**2)) / sS_B_sq
+    rec("T2.7", "Illustrative Model B (indep build-up) MMSE = sigma_S^2 * (1 - rho_max_B^2)", mse_min_B - sS_B_sq * (1 - rho_max_B_sq))
+    excess_unsh_B = sp.simplify(mse_B.subs(w, beta) - mse_min_B)
+    rec("T2.8", "Illustrative Model B excess MSE of w=beta depends only on sigma_obs", excess_unsh_B - beta**2 * s_obs**4 / (vT + s_obs**2))
+    rec("T2.9", "Unshrunk MSE(beta) matches between Model A and Model B when V_T+sigma_rem^2=sigma_D^2", mse_B.subs({w: beta, vT: sD**2 - s_rem**2}) - mse_w.subs(w, beta))
 
     # ------------------------------------------------------------------
     # T3: Exact nonlinear Babcock-Leighton saturation maps (p=2 vs Gaussian)

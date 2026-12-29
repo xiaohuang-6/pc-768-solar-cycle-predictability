@@ -171,7 +171,7 @@ def run_tamper_suite() -> list[dict]:
 
     @add("T19_arb_perturb_mmse_beats_pers")
     def _(t):
-        _mutate_json(t / "data" / "arb_cert.json", lambda o: o["T2_mmse_horizon_grid"][0].__setitem__("beats_persistence", False))
+        _mutate_json(t / "data" / "arb_cert.json", lambda o: o["T2_illustrative_gaussian_eiv_grid"][0].__setitem__("beats_persistence", False))
         return expect_fail(t, "src/arb_solar_cert.py", ["--verify"])
 
     # 20-23: Observation audit tamper detection

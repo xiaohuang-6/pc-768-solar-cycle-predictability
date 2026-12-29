@@ -272,6 +272,9 @@ struct McSummary {
     double t2_rmse_unshrunk;
     double t2_rmse_pers;
     double t2_rho_obs;
+    double t2_indep_rmse_mmse;
+    double t2_indep_rmse_unshrunk;
+    double t2_indep_rho_obs;
     double t3_jensen_rel_bias_R0_2p5;
     double t3_jensen_rel_bias_theory;
     double t3_rho1_R0_2p0;
@@ -285,15 +288,20 @@ McSummary run_mc() {
     std::mt19937_64 rng(76820261228ULL);
     std::normal_distribution<double> N01(0.0, 1.0);
 
-    // T2 Monte Carlo verification (200,000 draws): sigma_D=1, beta=50, sigma_dyn=20, sigma_rem=0.6, sigma_obs=0.15
+    // T2 illustrative linear-Gaussian MC (200,000 draws; assumed parameters):
+    // Model A (EIV): Cov(D_min, rem) = 0; Model B (indep forward build-up): Cov(D_true, rem) = 0
     const int n_t2 = 200000;
     const double beta = 50.0, sD = 1.0, s_dyn = 20.0, s_rem = 0.6, s_obs = 0.15;
     const double noise_sq = s_rem * s_rem + s_obs * s_obs;
     const double w_star = beta * sD * sD / (sD * sD + noise_sq);
+    const double vT = sD * sD - s_rem * s_rem;
+    const double sT = std::sqrt(vT);
+    const double w_star_b = beta * vT / (vT + s_obs * s_obs);
     double mse_m = 0.0, mse_u = 0.0, mse_p = 0.0;
     double sx = 0.0, sy = 0.0, sxx = 0.0, syy = 0.0, sxy = 0.0;
     double S_prev = 0.0;
     for (int i = 0; i < n_t2; ++i) {
+        // Model A (EIV)
         const double D = sD * N01(rng);
         const double S = beta * D + s_dyn * N01(rng);
         const double Dobs = D - s_rem * N01(rng) + s_obs * N01(rng);
@@ -308,9 +316,26 @@ McSummary run_mc() {
         S_prev = S;
         sx += Dobs; sy += S; sxx += Dobs * Dobs; syy += S * S; sxy += Dobs * S;
     }
+    // Model B (independent forward build-up / Berkson) with independent deterministic RNG
+    std::mt19937_64 rng_b(76820261229ULL);
+    double mse_mb = 0.0, mse_ub = 0.0;
+    double sxb = 0.0, syb = 0.0, sxxb = 0.0, syyb = 0.0, sxyb = 0.0;
+    for (int i = 0; i < n_t2; ++i) {
+        const double Dt = sT * N01(rng_b);
+        const double Db = Dt + s_rem * N01(rng_b);
+        const double Sb = beta * Db + s_dyn * N01(rng_b);
+        const double Dobs_b = Dt + s_obs * N01(rng_b);
+        const double emb = Sb - w_star_b * Dobs_b;
+        const double eub = Sb - beta * Dobs_b;
+        mse_mb += emb * emb;
+        mse_ub += eub * eub;
+        sxb += Dobs_b; syb += Sb; sxxb += Dobs_b * Dobs_b; syyb += Sb * Sb; sxyb += Dobs_b * Sb;
+    }
     const double n_d = static_cast<double>(n_t2);
     const double rho_obs = (sxy - sx * sy / n_d) /
                            std::sqrt((sxx - sx * sx / n_d) * (syy - sy * sy / n_d));
+    const double rho_obs_b = (sxyb - sxb * syb / n_d) /
+                             std::sqrt((sxxb - sxb * sxb / n_d) * (syyb - syb * syb / n_d));
 
     // T3 Jensen bias at R0=2.5, gamma=1, 20% Gaussian perturbation around S*
     const double R0_j = 2.5;
@@ -364,6 +389,9 @@ McSummary run_mc() {
         std::sqrt(mse_u / n_d),
         std::sqrt(mse_p / (n_d - 1.0)),
         rho_obs,
+        std::sqrt(mse_mb / n_d),
+        std::sqrt(mse_ub / n_d),
+        rho_obs_b,
         j_emp,
         j_th,
         lag_corr(1),
@@ -444,6 +472,9 @@ int main(int argc, char** argv) {
     out << "    \"t2_rmse_unshrunk\": " << mc.t2_rmse_unshrunk << ",\n";
     out << "    \"t2_rmse_persistence\": " << mc.t2_rmse_pers << ",\n";
     out << "    \"t2_rho_obs\": " << mc.t2_rho_obs << ",\n";
+    out << "    \"t2_indep_rmse_mmse\": " << mc.t2_indep_rmse_mmse << ",\n";
+    out << "    \"t2_indep_rmse_unshrunk\": " << mc.t2_indep_rmse_unshrunk << ",\n";
+    out << "    \"t2_indep_rho_obs\": " << mc.t2_indep_rho_obs << ",\n";
     out << "    \"t3_jensen_rel_bias_R0_2p5_mc\": " << mc.t3_jensen_rel_bias_R0_2p5 << ",\n";
     out << "    \"t3_jensen_rel_bias_R0_2p5_theory\": " << mc.t3_jensen_rel_bias_theory << ",\n";
     out << "    \"t3_rho1_R0_2p0\": " << mc.t3_rho1_R0_2p0 << ",\n";
